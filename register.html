@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" type="image/png" href="assets/crescent-cove-logo.png" />
+<title>Create your Cove account — Crescent Cove</title>
+<meta name="description" content="Create one Crescent Cove account for the Hub and every Cove game. Pick your name, get your handle, and set sail.">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#F8F0DD; --ivory-bright:#FDF8EC; --ivory-dim:#E9DCBE;
+    --gold:#BB7A2A; --gold-dark:#965F1D; --gold-soft:#D9A45B;
+    --navy:#0F2167; --navy-deep:#0A173F; --navy-mid:#1B3176;
+    --ink:#232A4A; --ink-soft:#4C5373;
+    --line-on-ivory:#DFD0A8; --line-on-navy:rgba(248,240,221,.18);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy-deep);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+  header.site{background:var(--navy);border-bottom:1px solid var(--line-on-navy)}
+  .header-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font-weight:800;letter-spacing:.02em}
+  .brand img{width:34px;height:34px}
+  nav.main{display:flex;align-items:center;gap:6px}
+  nav.main a{color:var(--ivory);text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:15px}
+  nav.main a:hover{background:rgba(248,240,221,.08)}
+  main{max-width:1080px;margin:0 auto;padding:56px 20px 80px;display:flex;justify-content:center}
+  .card{background:var(--ivory-bright);border:1px solid var(--line-on-ivory);border-radius:var(--radius);max-width:520px;width:100%;padding:36px 36px 30px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .card h1{margin:0 0 6px;font-size:34px;color:var(--navy-deep)}
+  .card p.lede{margin:0 0 24px;color:var(--ink-soft)}
+  label{display:block;font-weight:700;font-size:14.5px;margin:16px 0 6px;color:var(--ink)}
+  label:first-of-type{margin-top:0}
+  input{width:100%;padding:11px 13px;border:1px solid var(--line-on-ivory);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--gold-soft);outline-offset:1px;border-color:var(--gold-soft)}
+  .hint{font-size:13.5px;color:var(--ink-soft);margin-top:5px}
+  button.primary{margin-top:26px;width:100%;padding:13px 18px;border:0;border-radius:10px;background:var(--gold);color:var(--navy-deep);font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}
+  button.primary:hover{background:var(--gold-soft)}
+  button.primary:disabled{opacity:.6;cursor:default}
+  .error{display:none;margin-top:18px;padding:11px 14px;border-radius:10px;background:#F7E3E0;border:1px solid #D9A08F;color:#7A2E1D;font-size:15px}
+  .fineprint{margin-top:20px;font-size:13.5px;color:var(--ink-soft)}
+  .fineprint a{color:var(--gold-dark);font-weight:700}
+  #success{display:none;text-align:left}
+  #success .handle{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--navy);margin:4px 0 10px}
+  #success a.primary{display:block;text-align:center;margin-top:22px;padding:13px 18px;border-radius:10px;background:var(--gold);color:var(--navy-deep);font-weight:800;text-decoration:none}
+  #success a.primary:hover{background:var(--gold-soft)}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--ivory-dim);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/crescent-cove-logo.png" alt="" />Crescent Cove</a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <div id="form-wrap">
+      <h1>Create your Cove account</h1>
+      <p class="lede">One account for the Crescent Cove Hub and every Cove game. Pick the name your crew will know you by, and we will add your number.</p>
+      <form id="register-form" novalidate>
+        <label for="name">Display name</label>
+        <input id="name" name="name" type="text" autocomplete="nickname" required minlength="3" maxlength="24" placeholder="e.g. Forge" />
+        <div class="hint">3 to 24 characters. Your full handle becomes Name#0001 style, so friends can add you.</div>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        <div class="hint">This is how you sign in, in the Hub and in the games.</div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="Choose a password" />
+        <button class="primary" id="submit-btn" type="submit">Create my account</button>
+        <div class="error" id="error-box" role="alert"></div>
+      </form>
+      <p class="fineprint">Already have a Cove account? Just open the <a href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Crescent Cove Hub</a> and sign in.</p>
+    </div>
+    <div id="success">
+      <h1>Welcome to the Cove.</h1>
+      <p class="lede">Your account is ready. Your crew handle is:</p>
+      <p class="handle" id="handle-out"></p>
+      <p>Share it with friends so they can add you to their Crew. Next step: download the Hub, sign in with this email and password, and your games are waiting. If a game needs an access code, you can redeem it right in the Hub.</p>
+      <a class="primary" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Download the Hub for Windows</a>
+    </div>
+  </div>
+</main>
+<footer>Forged under a crescent moon. Crescent Cove.</footer>
+<script>
+  var form = document.getElementById('register-form');
+  var btn = document.getElementById('submit-btn');
+  var err = document.getElementById('error-box');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.style.display = 'none';
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    if (!name || !email || !password) {
+      err.textContent = 'Fill in all three fields and try again.';
+      err.style.display = 'block';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Creating your account...';
+    fetch('https://api.thecrescentcove.com/v1/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, password: password })
+    }).then(function (res) {
+      return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+    }).then(function (r) {
+      if (r.ok && r.data && r.data.profile && r.data.profile.handle) {
+        document.getElementById('handle-out').textContent = r.data.profile.handle;
+        document.getElementById('form-wrap').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+      } else {
+        err.textContent = (r.data && r.data.error) ? r.data.error : 'Something went wrong. Please try again.';
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Create my account';
+      }
+    }).catch(function () {
+      err.textContent = 'Could not reach the Cove just now. Check your connection and try again.';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Create my account';
+    });
+  });
+</script>
+</body>
+</html>
