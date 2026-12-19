@@ -1,540 +1,316 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<link rel="icon" type="image/png" href="assets/crescent-cove-logo.png" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" type="image/png" href="assets/crescent-cove-logo.png"/>
 <title>Crescent Cove — Indie Game Studio</title>
-<meta name="description" content="Crescent Cove is an indie studio forging games, add-ons, and tools — Forge's Ledger and Meadow Bound. Forged under a crescent moon.">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta name="description" content="Crescent Cove is an indie studio building games and tools: Meadow Bound, Questboard, and the Crescent Cove Hub. Forged under a crescent moon."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ivory:#F8F0DD;
-    --ivory-bright:#FDF8EC;
-    --ivory-dim:#E9DCBE;
-    --gold:#BB7A2A;
-    --gold-dark:#965F1D;
-    --gold-soft:#D9A45B;
-    --navy:#0F2167;
-    --navy-deep:#0A173F;
-    --navy-mid:#1B3176;
-    --ink:#232A4A;
-    --ink-soft:#4C5373;
-    --line-on-ivory:#DFD0A8;
-    --line-on-navy:rgba(248,240,221,.18);
-    --radius:14px;
-  }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--ivory);
-    color:var(--ink);
-    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:16.5px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
-  a{color:var(--gold-dark)}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;background:#171009}
+  a{color:inherit}
+  img,svg,video{max-width:100%;height:auto}
+  button,[role="button"]{min-height:36px}
+  .site{max-width:1680px;margin:0 auto}
+  .site a.tile-link{text-decoration:none;display:block}
+  .dl-note{max-width:1680px;margin:0 auto;padding:0 22px 18px;color:#cbb99a;font-size:12.5px;background:#171009;font-family:"Public Sans",sans-serif}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
 
-  /* ---------- Header ---------- */
-  header.site{
-    background:var(--navy);
-    color:var(--ivory);
-    position:sticky;top:0;z-index:50;
-    border-bottom:1px solid var(--line-on-navy);
-  }
-  .header-in{
-    display:flex;align-items:center;justify-content:space-between;gap:20px;
-    padding-top:16px;padding-bottom:16px;
-  }
-  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ivory)}
-  .brand svg{flex:none}
-  .brand img.brand-logo{flex:none;display:block;border-radius:10px}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--navy-deep);padding:10px 16px;border-radius:0 0 8px 0;font-weight:700;z-index:100;text-decoration:none}
-  .skip-link:focus{left:0}
-  .brand-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;font-weight:700;line-height:1;letter-spacing:.01em}
-  .brand-sub{display:block;font-family:"Manrope",sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:4px}
-  nav.main{display:flex;align-items:center;gap:6px}
-  nav.main a{
-    color:var(--ivory);text-decoration:none;font-weight:600;font-size:.95rem;
-    padding:9px 14px;border-radius:8px;
-  }
-  nav.main a:hover{background:rgba(248,240,221,.08)}
-  nav.main a.active{color:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
-  nav.main a.nav-cta{
-    border:1.5px solid var(--gold);color:var(--gold-soft);font-weight:800;margin-left:8px;
-  }
-  nav.main a.nav-cta:hover{background:var(--gold);color:var(--navy-deep)}
-  .nav-toggle{
-    display:none;background:none;border:1.5px solid var(--line-on-navy);border-radius:8px;
-    color:var(--ivory);padding:9px 12px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700;
-  }
+/* ============ SITE PREVIEW THEMES ============ */
+  .site{--s-bg:#171009;--s-surface:#241a0f;--s-surface2:#2f2213;--s-ink:#fff7e8;--s-muted:#cbb99a;--s-accent:#ff7a1f;--s-accent2:#ffc24d;--s-line:#3d2c17;--s-radius:16px;--s-navbg:rgba(20,13,6,.92);font-family:"Public Sans",sans-serif;background:var(--s-bg);color:var(--s-ink);overflow:hidden}
+    
+  /* --- Blizzard-style floating pill nav, Cove skin --- */
+  .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 12px 0;padding:10px 12px 10px 16px;border-radius:14px;background:var(--s-navbg);color:#fff7e8;position:relative;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--s-accent);display:grid;place-items:center;color:white;font-size:19px;flex:none}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 9px;border-radius:8px;color:rgba(255,255,255,.82)}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .nav-links a i{font-style:normal;font-size:10px;opacity:.7}
+  .nav-right{display:flex;align-items:center;gap:4px;flex:none}
+  .nav-util{text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 9px;color:rgba(255,255,255,.82);white-space:nowrap}
+  .nav-cta{background:#0b0d12;color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:10px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .nav-cta i{font-style:normal;color:var(--s-accent2)}
+  @media(max-width:760px){.nav-links{display:none}.nav-util.hideS{display:none}}
 
-  /* ---------- Hero ---------- */
-  .hero{background:var(--navy);color:var(--ivory);overflow:hidden}
-  .hero-in{
-    display:grid;grid-template-columns:1.02fr 1fr;gap:52px;align-items:center;
-    padding-top:64px;padding-bottom:72px;
-  }
-  .gold-rule{width:56px;height:3px;background:var(--gold);border:none;margin:0 0 20px;border-radius:2px}
-  .hero-label{font-size:.78rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 14px}
-  .hero h1{font-size:3.4rem;line-height:1.04;font-weight:600;margin:0 0 20px;color:var(--ivory)}
-  .hero h1 em{font-style:italic;color:var(--gold-soft)}
-  .hero p.lede{font-size:1.13rem;line-height:1.65;color:rgba(248,240,221,.86);margin:0 0 30px;max-width:34rem}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;
-    text-decoration:none;font-weight:800;font-size:.97rem;
-    padding:13px 24px;border-radius:10px;border:1.5px solid transparent;
-    transition:transform .15s ease, background .15s ease;
-  }
-  .btn:active{transform:translateY(1px)}
-  .btn-gold{background:var(--gold);color:var(--navy-deep)}
-  .btn-gold:hover{background:var(--gold-soft)}
-  .btn-ghost{border-color:rgba(248,240,221,.45);color:var(--ivory)}
-  .btn-ghost:hover{border-color:var(--ivory);background:rgba(248,240,221,.07)}
-  .btn-navy{background:var(--navy);color:var(--ivory)}
-  .btn-navy:hover{background:var(--navy-mid)}
-  .hero-facts{
-    display:flex;flex-wrap:wrap;gap:0;margin:0;padding:20px 0 0;list-style:none;
-    border-top:1px solid var(--line-on-navy);
-  }
-  .hero-facts li{padding:0 22px;border-left:1px solid var(--line-on-navy)}
-  .hero-facts li:first-child{padding-left:0;border-left:none}
-  .hero-facts strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.55rem;line-height:1;color:var(--ivory)}
-  .hero-facts span{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,240,221,.62)}
-  .hero-art{position:relative}
-  .hero-frame{position:relative}
-  .hero-frame::before{
-    content:"";position:absolute;inset:0;transform:translate(14px,14px);
-    border:1.5px solid var(--gold);border-radius:var(--radius);
-  }
-  .hero-frame img{position:relative;border-radius:var(--radius);aspect-ratio:21/9;object-fit:cover;width:100%;height:100%;min-height:340px}
-  .hero-art figcaption{
-    margin-top:26px;font-size:.85rem;color:rgba(248,240,221,.6);font-style:italic;
-  }
+  /* --- Blizzard-style cinematic hero carousel --- */
+  .hero{position:relative;margin:12px;border-radius:var(--s-radius);overflow:hidden;min-height:430px;display:flex;align-items:center;color:#fff;background:#101820}
+  .hero-bg{position:absolute;inset:0;transition:opacity .4s ease;background:linear-gradient(100deg,rgba(8,14,10,.88) 30%,rgba(8,14,10,.25) 65%,rgba(8,14,10,.05)),linear-gradient(160deg,#274d2d 0%,#5d8a3c 45%,#e9b44c 130%)}
+  .hero[data-slide="1"] .hero-bg{background:linear-gradient(100deg,rgba(16,8,2,.9) 30%,rgba(16,8,2,.3) 65%,rgba(16,8,2,.05)),linear-gradient(160deg,#3a1c07 0%,#8a4416 50%,#ff7a1f 135%)}
+  .hero[data-slide="2"] .hero-bg{background:linear-gradient(100deg,rgba(4,12,18,.9) 30%,rgba(4,12,18,.3) 65%,rgba(4,12,18,.05)),linear-gradient(160deg,#0d2b3a 0%,#14666b 55%,#57c7bd 140%)}
+  .hero-moon{position:absolute;right:9%;top:12%;width:74px;height:74px;border-radius:50%;background:#fff6d8;box-shadow:-20px 6px 0 0 rgba(16,24,32,.9);opacity:.95}
+  .hero-content{position:relative;z-index:2;padding:44px 64px;max-width:640px}
+          .hero-badge{display:inline-block;background:var(--s-accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 11px;border-radius:6px;text-transform:uppercase}
+  .hero h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,5vw,56px);line-height:.95;letter-spacing:-.02em;margin:16px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .hero h2{font-family:"Newsreader",serif;font-weight:600}
+  .hero h2 span{color:var(--s-accent2)}
+  .hero p{color:rgba(255,255,255,.88);font-size:15.5px;max-width:500px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{padding:13px 20px;border-radius:999px;font-weight:800;font-size:14.5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+  .btn.primary{background:var(--s-accent);border-color:transparent;color:#fff}
+  .btn.big{font-size:15.5px;padding:14px 26px}
+  .btn.section-btn{border-color:var(--s-line);background:var(--s-surface);color:var(--s-ink)}
+  .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,18,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .car-arrow.prev{left:14px}.car-arrow.next{right:14px}
+  .car-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:7px;justify-content:center;z-index:3}
+  .car-dots i{width:34px;height:4px;border-radius:99px;background:rgba(255,255,255,.35);display:block;cursor:pointer}
+  .car-dots i.on{background:var(--s-accent2)}
+  @media(max-width:640px){.hero{min-height:380px}.hero-content{padding:36px 22px}.car-arrow{display:none}}
 
-  /* ---------- Sections ---------- */
-  section.block{padding:72px 0}
-  .section-head{max-width:640px;margin-bottom:38px}
-  .section-head .gold-rule{margin-bottom:16px}
-  .section-head h2{font-size:2.5rem;line-height:1.08;margin:0 0 12px;color:var(--navy);font-weight:600}
-  .section-head p{margin:0;color:var(--ink-soft);font-size:1.05rem}
+  .ticker{display:flex;gap:8px;flex-wrap:wrap;padding:2px 22px 20px}
+  .ticker span{font-size:12px;font-weight:700;border:1px solid var(--s-line);background:var(--s-surface);padding:7px 10px;border-radius:999px}
+  .ticker span i{color:#22c55e;font-style:normal}
 
-  /* ---------- Projects ---------- */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{
-    background:var(--ivory-bright);
-    border:1px solid var(--line-on-ivory);
-    border-radius:var(--radius);
-    padding:26px 24px 22px;
-    display:flex;flex-direction:column;gap:0;
-  }
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-  .mono{
-    width:52px;height:52px;flex:none;border-radius:10px;
-    background:var(--navy);color:var(--ivory);
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:700;letter-spacing:.04em;
-    border-bottom:3px solid var(--gold);
-  }
-  .status{
-    font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
-    padding:5px 10px;border-radius:999px;white-space:nowrap;
-  }
-  .status-live{background:var(--gold);color:var(--navy-deep)}
-  .status-dev{background:rgba(15,33,103,.08);color:var(--navy);border:1px solid rgba(15,33,103,.25)}
-  .card .type{font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 6px}
-  .card h3{font-size:1.62rem;line-height:1.12;margin:0 0 10px;color:var(--navy);font-weight:700}
-  .card p.desc{margin:0 0 20px;color:var(--ink-soft);font-size:.96rem;flex:1}
-  .card-link{
-    display:inline-flex;align-items:center;gap:7px;
-    font-weight:800;font-size:.92rem;color:var(--gold-dark);text-decoration:none;
-    border-top:1px solid var(--line-on-ivory);padding-top:15px;
-  }
-  .card-link:hover{color:var(--navy)}
-  .card-link .arrow{transition:transform .15s ease}
-  .card-link:hover .arrow{transform:translateX(3px)}
+  /* --- Blizzard-style featured tile grid --- */
+  .feat-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .feat-head h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(22px,3vw,30px);letter-spacing:.01em;text-transform:uppercase;margin:0}
+  .feat-filters{display:flex;gap:6px;flex-wrap:wrap}
+  .feat-filters button{border:1px solid var(--s-line);background:var(--s-surface2);color:var(--s-muted);font-weight:800;font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;cursor:pointer;text-transform:uppercase}
+  .feat-filters button.on{background:var(--s-ink);color:var(--s-bg);border-color:transparent}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+  .tile.hidden{display:none}
+  .tile-art{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+  .tile-badge{position:absolute;top:10px;left:10px;background:#0b0d12;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.35)}
+  .tile-art .art-icon{font-size:44px;line-height:1;margin-bottom:auto;padding-top:26px;text-align:center;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+  .tile-art .art-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .tile-art .art-sub{font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.85;text-transform:uppercase;margin-top:4px}
+  .art-meadow{background:linear-gradient(180deg,#7fb069 0%,#3d6b35 58%,#1d3320 100%)}
+  .art-quest{background:linear-gradient(180deg,#8a5a2b 0%,#5c3410 55%,#241203 100%)}
+  .art-forge{background:linear-gradient(180deg,#5b6472 0%,#2c313a 55%,#101216 100%)}
+  .art-room{background:linear-gradient(180deg,#3d3a55 0%,#1d1a30 55%,#0a0916 100%)}
+  .art-glis{background:linear-gradient(180deg,#2a7f7b 0%,#14524f 55%,#082625 100%)}
+  .art-shop{background:linear-gradient(180deg,#c98a2d 0%,#8a5a14 55%,#3d2703 100%)}
+  .tile h4{margin:10px 0 2px;font-size:15.5px}
+  .tile .genre{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--s-muted);text-transform:uppercase}
+  .tile .plats{display:block;font-size:12px;color:var(--s-muted);margin-top:5px}
+  .see-all{display:flex;justify-content:center;margin-top:22px}
 
-  /* ---------- Studio band ---------- */
-  .studio{background:var(--navy);color:var(--ivory)}
-  .studio-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
-  .studio h2{font-size:2.5rem;line-height:1.08;margin:0 0 16px;font-weight:600;color:var(--ivory)}
-  .studio p{color:rgba(248,240,221,.85);margin:0 0 16px;font-size:1.05rem;max-width:36rem}
-  .studio p:last-of-type{margin-bottom:0}
-  .principles{list-style:none;margin:6px 0 0;padding:0}
-  .principles li{
-    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-on-navy);
-  }
-  .principles li:first-child{padding-top:0}
-  .principles li:last-child{border-bottom:none}
-  .principles .num{
-    font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:700;color:var(--gold-soft);line-height:1.2;flex:none;width:34px;
-  }
-  .principles strong{display:block;font-size:1.02rem;margin-bottom:2px}
-  .principles span{color:rgba(248,240,221,.7);font-size:.93rem}
+  .section{padding:26px 22px;border-top:1px solid var(--s-line)}
+  .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+  .section-head h3{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;line-height:1;margin:6px 0 6px;letter-spacing:-.02em}
+  .section-head p{color:var(--s-muted);margin:0;max-width:520px;font-size:14.5px}
+  .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--s-accent)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.split{grid-template-columns:1fr}}
+  .panel{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:18px}
+  .panel h4{margin:0 0 8px;font-size:17px}
+  .panel p{color:var(--s-muted);font-size:14px;margin:0}
+  .panel ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px}
+  .panel li:before{content:"✓ ";color:var(--s-accent);font-weight:800}
+  /* Hub mock */
+  .hub-ui{background:#0b0d12;color:#eef0ff;border-radius:12px;padding:14px}
+    .hub-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9;margin-bottom:12px}
+  .hub-games{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hub-game{background:#ffffff14;border:1px solid #ffffff22;border-radius:10px;padding:12px}
+  .hub-game b{font-size:13px;display:block}.hub-game span{font-size:11.5px;opacity:.75}
+  .hub-game button{margin-top:8px;background:white;color:#111;border:0;border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer}
+  /* Kanban */
+  .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:520px){.kanban{grid-template-columns:1fr}}
+  .col{background:var(--s-surface2);border-radius:10px;padding:10px}
+  .col h5{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--s-muted)}
+  .kcard{background:var(--s-surface);border:1px solid var(--s-line);border-radius:8px;padding:9px;font-size:12.5px;margin-bottom:7px;line-height:1.35}
+  .kcard b{display:block;font-size:12.5px}.kcard span{color:var(--s-muted);font-size:11.5px}
+  .xp{height:5px;background:var(--s-line);border-radius:999px;margin-top:7px;overflow:hidden}.xp i{display:block;height:100%;background:var(--s-accent)}
 
-  /* ---------- Devlog / Patreon ---------- */
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .duo-card{border-radius:var(--radius);padding:34px 32px}
-  .duo-card h3{font-size:1.9rem;margin:0 0 10px;font-weight:600}
-  .duo-card p{margin:0 0 22px;font-size:1rem}
-  .duo-devlog{background:var(--ivory-bright);border:1px solid var(--line-on-ivory)}
-  .duo-devlog h3{color:var(--navy)}
-  .duo-devlog p{color:var(--ink-soft)}
-  .duo-patreon{background:var(--gold);color:var(--navy-deep)}
-  .duo-patreon h3{color:var(--navy-deep)}
-  .duo-patreon p{color:rgba(10,23,63,.82)}
-  .btn-ivory{background:var(--ivory);color:var(--navy)}
-  .btn-ivory:hover{background:var(--ivory-bright)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .prod{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:16px}
+  .prod .icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--s-surface2);margin-bottom:10px}
+  .prod h4{margin:0 0 6px}.prod p{margin:0;color:var(--s-muted);font-size:13.5px}
+  .prod footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
+  .pill{font-size:11px;padding:5px 8px;border-radius:999px;background:var(--s-surface2);border:1px solid var(--s-line)}
 
-  /* ---------- Footer ---------- */
-  footer.site{background:var(--navy-deep);color:var(--ivory)}
-  .footer-in{
-    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;
-    padding-top:56px;padding-bottom:44px;
-  }
-  .footer-brand p{color:rgba(248,240,221,.68);font-size:.95rem;margin:14px 0 0;max-width:22rem}
-  footer.site h4{
-    font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--gold-soft);margin:6px 0 16px;
-  }
-  .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .footer-links a{color:var(--ivory);text-decoration:none;font-weight:600;font-size:.96rem}
-  .footer-links a:hover{color:var(--gold-soft)}
-  .discord-btn{
-    display:inline-flex;align-items:center;gap:10px;margin-top:4px;
-    background:var(--gold);color:var(--navy-deep);font-weight:800;text-decoration:none;
-    padding:12px 20px;border-radius:10px;font-size:.95rem;
-  }
-  .discord-btn:hover{background:var(--gold-soft)}
-  .discord-note{font-size:.85rem;color:rgba(248,240,221,.6);margin-top:12px}
-  .footer-bottom{
-    border-top:1px solid var(--line-on-navy);
-    padding:20px 0 26px;
-    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
-    font-size:.85rem;color:rgba(248,240,221,.55);
+  /* --- Blizzard-style launcher download band --- */
+  .download-band{margin:0 12px 12px;border-radius:var(--s-radius);background:linear-gradient(115deg,#131a26 0%,#1d2c3f 55%,#2b1a0a 130%);color:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;overflow:hidden}
+  @media(max-width:700px){.download-band{grid-template-columns:1fr}}
+  .download-band .dl-brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px;display:flex;gap:8px;align-items:center}
+  .download-band h3{margin:10px 0 8px;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1}
+  .download-band p{margin:0;color:rgba(255,255,255,.8);font-size:14.5px;max-width:420px}
+  .dl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .download-band .hub-ui{transform:rotate(-2deg);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+
+  .site-footer{border-top:1px solid var(--s-line);padding:20px 22px 22px;color:var(--s-muted);font-size:13px}
+  .foot-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--s-line);margin-bottom:14px}
+  .foot-links nav{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;font-weight:700;color:var(--s-ink);font-size:13.5px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+    @media(min-width:1400px){
+    .hero-content{max-width:720px}
   }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px){
-    .hero-in{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
-    .hero h1{font-size:2.7rem}
-    .hero-art .hero-frame img{min-height:0}
-    .hero-facts{gap:16px 0}
-    .hero-facts li{border-left:none;padding:0 18px 0 0}
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .studio-in{grid-template-columns:1fr;gap:36px}
-    .footer-in{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width: 640px){
-    body{font-size:16px}
-    .nav-toggle{display:block}
-    nav.main{
-      display:none;position:absolute;top:100%;left:0;right:0;
-      background:var(--navy);flex-direction:column;align-items:stretch;
-      padding:10px 16px 18px;border-bottom:2px solid var(--gold);gap:2px;
-    }
-    nav.main.open{display:flex}
-    nav.main a{padding:12px 10px}
-    nav.main a.nav-cta{margin:8px 0 0;text-align:center}
-    header.site{position:relative}
-    .grid{grid-template-columns:1fr}
-    .duo{grid-template-columns:1fr}
-    .footer-in{grid-template-columns:1fr;gap:32px}
-    .hero h1{font-size:2.35rem}
-    .hero-facts li{padding:0 14px}
-    .hero-facts li:first-child{padding-left:0}
-    section.block{padding:54px 0}
-    .section-head h2,.studio h2{font-size:2.05rem}
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *{transition:none !important}
-  }
+  .caption{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+  
 </style>
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to content</a>
+<body>
+<div class="site" data-theme="guild">
 
-<header class="site">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="Crescent Cove — home">
-      <img class="brand-logo" src="assets/crescent-cove-logo.png" alt="" width="40" height="40" />
-      <span>
-        <span class="brand-name">Crescent Cove</span>
-        <span class="brand-sub">Indie Game Studio</span>
-      </span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
-    <nav class="main" id="mainNav" aria-label="Main">
-      <a href="index.html" class="active">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="about.html">About</a>
-      <a href="devlog-meadowbound-v070.html">Devlog</a>
-      <a href="register.html">Create account</a>
-      <a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener" class="nav-cta">Patreon</a>
-    </nav>
-  </div>
-</header>
+          <nav class="site-nav">
+            <div class="brand"><span class="brand-mark">☾</span> Crescent Cove</div>
+            <div class="nav-links"><a href="meadow-bound.html">Meadow Bound <i>▾</i></a><a href="questboard.html">Questboard <i>▾</i></a><a href="projects.html">Forge Bound <i>▾</i></a><a href="projects.html">Room 303 <i>▾</i></a><a href="#shop">Shop</a></div>
+            <div class="nav-right"><a class="nav-util hideS" href="about.html">About</a><a class="nav-util hideS" href="register.html">👤 Account <i style="font-style:normal;font-size:10px;opacity:.7">▾</i></a><a class="nav-cta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none"><i>⬇</i> Download Hub</a></div>
+          </nav>
 
-<main id="main">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div>
-        <hr class="gold-rule" />
-        <p class="hero-label">Crescent Cove</p>
-        <h1>Forged under a <em>crescent moon.</em></h1>
-        <p class="lede">An indie studio building games, add-ons, and tools — from our cove to your screen.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="projects.html">Explore our work</a>
-          <a class="btn btn-ghost" href="forge-ledger.html">Forge's Ledger &rarr;</a>
+          <div class="hero" id="hero" data-slide="0">
+            <div class="hero-bg"></div>
+            <div class="hero-moon"></div>
+            <button class="car-arrow prev" id="carPrev" aria-label="Previous slide">‹</button>
+            <div class="hero-content">
+              <span class="hero-badge" id="heroBadge">Meadow Bound · 0.13.0 Live — 0.14.0 in build</span>
+              <h2 id="heroTitle">A cozy world is<br><span>growing in the Cove.</span></h2>
+              <p id="heroSub">Farm, take villager quests, build a homestead, and wander — Meadow Bound is simple and cozy by design, and it all starts with one Hub account.</p>
+              <div class="hero-actions"><a class="btn primary" id="heroCta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Play via the Hub — Free</a><a class="btn" id="heroCta2" href="meadow-bound.html" style="text-decoration:none">See what's new</a></div>
+            </div>
+            <button class="car-arrow next" id="carNext" aria-label="Next slide">›</button>
+            <div class="car-dots" id="carDots"><i class="on" data-slide-dot="0"></i><i data-slide-dot="1"></i><i data-slide-dot="2"></i></div>
+          </div>
+
+          <div class="ticker"><span><i>●</i> Questboard 0.1.11 — Live</span><span><i>●</i> Meadow Bound 0.13.0 — Live · 0.14.0 in build</span><span><i>●</i> Cove Hub 0.6.0 — Live · Mac 0.6.1 packaged</span><span>✦ Etsy: CrescentCoveGoods — 5 listings</span></div>
+
+          <!-- FEATURED — Blizzard-style tile grid -->
+          <section class="section" id="featured" style="border-top:0;padding-top:6px">
+            <div class="feat-head">
+              <h3>Featured Games &amp; Tools</h3>
+              <div class="feat-filters" id="featFilters">
+                <button class="on" data-filter="all">All</button>
+                <button data-filter="games">Games</button>
+                <button data-filter="tools">Tools</button>
+                <button data-filter="shop">Shop</button>
+              </div>
+            </div>
+            <div class="tiles" id="tiles">
+              <a class="tile tile-link" data-cat="games" href="meadow-bound.html">
+                <div class="tile-art art-meadow"><span class="tile-badge">LIVE</span><span class="art-icon">🌾</span><span class="art-title">Meadow<br>Bound</span><span class="art-sub">The Cove's farm country</span></div>
+                <h4>Meadow Bound</h4><span class="genre">Cozy MMO</span><span class="plats">☾ Hub · Windows</span>
+              </a>
+              <a class="tile tile-link" data-cat="tools" href="questboard.html">
+                <div class="tile-art art-quest"><span class="tile-badge">LIVE</span><span class="art-icon">⚔️</span><span class="art-title">Quest<br>board</span><span class="art-sub">Quests for small crews</span></div>
+                <h4>Questboard</h4><span class="genre">Crew Board Tool</span><span class="plats">Web · Free / Team $7</span>
+              </a>
+              <a class="tile tile-link" data-cat="games" href="projects.html">
+                <div class="tile-art art-forge"><span class="tile-badge">IN DEV</span><span class="art-icon">🔨</span><span class="art-title">Forge<br>Bound</span><span class="art-sub">Bosses drop parts, not gear</span></div>
+                <h4>Forge Bound</h4><span class="genre">MMO · UE 5.8</span><span class="plats">☾ Hub · In development</span>
+              </a>
+              <a class="tile tile-link" data-cat="games" href="projects.html">
+                <div class="tile-art art-room"><span class="tile-badge">IN DEV</span><span class="art-icon">🚪</span><span class="art-title">Room<br>303</span><span class="art-sub">Built with RKS</span></div>
+                <h4>Room 303</h4><span class="genre">Horror · UE 5.6</span><span class="plats">☾ Hub · In development</span>
+              </a>
+              <a class="tile tile-link" data-cat="tools" href="projects.html">
+                <div class="tile-art art-glis"><span class="tile-badge">PROTOTYPE</span><span class="art-icon">🎵</span><span class="art-title">Gliss<br>ando</span><span class="art-sub">Your music, one tap away</span></div>
+                <h4>Glissando</h4><span class="genre">Music PWA</span><span class="plats">Installable · QA Pass</span>
+              </a>
+              <a class="tile tile-link" data-cat="shop" href="https://www.etsy.com/shop/CrescentCoveGoods">
+                <div class="tile-art art-shop"><span class="tile-badge">5 LIVE</span><span class="art-icon">🃏</span><span class="art-title">Cove<br>Goods</span><span class="art-sub">Hand-drawn, made here</span></div>
+                <h4>CrescentCoveGoods</h4><span class="genre">Etsy Shop</span><span class="plats">Digital printable decks</span>
+              </a>
+            </div>
+            <div class="see-all"><a class="btn primary big" href="projects.html" style="text-decoration:none">See Everything in the Cove</a></div>
+          </section>
+
+          <!-- HUB -->
+          <section class="section" id="hub">
+            <div class="section-head"><div><div class="tag">Start here</div><h3>The Cove Hub</h3><p>The front door. Sign in once, install what you own, jump straight in — no separate logins per game.</p></div><span class="pill">0.6.0 Live · Slice P</span></div>
+            <div class="split">
+              <div class="panel"><h4>One account across the Cove</h4><p>Website registration, access codes &amp; redeem, and Meadow Cove sign-in were proven live Dec 16 — with a real sign-in test on launch day.</p><ul><li>One sign-in for every Cove game</li><li>Optional per-game installs</li><li>Crew &amp; chat built into the Hub</li><li>Paid licences and the Harborside layout — next</li></ul><div class="hero-actions"><a class="btn primary" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download the Hub for Windows</a><a class="btn section-btn" href="register.html" style="text-decoration:none">Create your account</a></div></div>
+              <div class="hub-ui"><div class="hub-top"><span>◉ Cove Hub — Signed in as Forge</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>🌾 Meadow Bound</b><span>0.13.0 · Installed</span><br><button>▶ Play</button></div><div class="hub-game"><b>⚒️ Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>👻 Room 303</b><span>With RKS · In dev</span><br><button>View</button></div><div class="hub-game"><b>＋ Redeem code</b><span>Access codes live</span><br><button>Redeem</button></div></div></div>
+            </div>
+          </section>
+
+          <!-- QUESTBOARD -->
+          <section class="section" id="questboard">
+            <div class="section-head"><div><div class="tag">For small crews</div><h3>Questboard</h3><p>A gamified Kanban that turns a crew's work into quests. The app is the centre of truth — boards, themes, and XP included.</p></div><span class="pill">Personal Free · Team $7/mo / workspace</span></div>
+            <div class="split">
+              <div class="panel"><div class="kanban"><div class="col"><h5>Backlog</h5><div class="kcard"><b>Design Harborside screen</b><span>Cove Kit · Life pack</span></div><div class="kcard"><b>Deck back — full bleed</b><span>Etsy decks</span></div></div><div class="col"><h5>In Quest</h5><div class="kcard"><b>Columns + Archive</b><span>Saga · shipped in 0.1.11</span><div class="xp"><i style="width:68%"></i></div></div><div class="kcard"><b>Mac Hub 0.6.1 release</b><span>Rose</span></div></div><div class="col"><h5>Done ⚑</h5><div class="kcard"><b>0.1.11 shipped</b><span>Dec 18 · +120 XP</span></div><div class="kcard"><b>12 theme packs unlocked</b><span>Test workspace</span></div></div></div></div>
+              <div class="panel"><h4>Why crews pick it up fast</h4><p>It looks like a game, works like a board. Columns + archiving shipped in 0.1.11 on Dec 18 — QA pass, merged and live-verified.</p><ul><li>Free for personal use</li><li>12 theme packs — Guild Hall included</li><li>Main board: “The Crescent Cove” on Agency</li><li><a href="https://questboard.thecrescentcove.com">Open Questboard</a> · <a href="questboard.html">About Questboard</a></li></ul></div>
+            </div>
+          </section>
+
+          <!-- MEADOW -->
+          <section class="section" id="meadow">
+            <div class="section-head"><div><div class="tag">Cozy MMO · Unity</div><h3>Meadow Bound</h3><p>Farm, take villager quests, build a homestead, and wander — simple and cozy by design, at your own pace.</p></div><span class="pill">0.13.0 Live · 0.14.0 RC in build</span></div>
+            <div class="grid3">
+              <div class="prod"><div class="icon">🌾</div><h4>Farm &amp; Homestead</h4><p>Gathering nodes live in the wilderness only — never in towns. Automation contraptions are a progression pillar.</p><footer><span>Core loop</span><span class="pill">Live</span></footer></div>
+              <div class="prod"><div class="icon">🎒</div><h4>Gear, simplified</h4><p>Seven slots, roomy bags. The simplification is merged and rides the next client release with the login fix.</p><footer><span>0.14.0</span><span class="pill">In build</span></footer></div>
+              <div class="prod"><div class="icon">⚔️</div><h4>Basic combat, done well</h4><p>Improve, don't redo — combat &amp; crafting stay familiar while spawn zones and the environment pass land.</p><footer><span>Windows</span><span class="pill">Via Hub only</span></footer></div>
+            </div>
+          </section>
+
+          <!-- SHOP -->
+          <section class="section" id="shop">
+            <div class="section-head"><div><div class="tag">Shop &amp; tools</div><h3>Made in the Cove, sold in the Cove</h3></div></div>
+            <div class="grid3">
+              <div class="prod"><div class="icon">🃏</div><h4>CrescentCoveGoods — Etsy</h4><p>Hand-drawn tabletop decks, digital printable first. Five live listings. Every image reviewed by Forge before it ships.</p><footer><span>Etsy</span><span class="pill">5 live</span></footer></div>
+              <div class="prod"><div class="icon">🧩</div><h4>Modular Asset Packs</h4><p>Every game system is modular / prefab-based — packaged as sellable Unity Asset Store packs, proven in our own games.</p><footer><span>Unity</span><span class="pill">Roadmap</span></footer></div>
+              <div class="prod"><div class="icon">🗂️</div><h4>Cove Kit</h4><p>The modular dashboard UI kit behind our apps — 14 screens including the Life pack, specced and waiting on Questboard's backlog.</p><footer><span>UI Kit</span><span class="pill">Specced</span></footer></div>
+            </div>
+          </section>
+
+          <!-- DOWNLOAD BAND — Blizzard-style launcher band -->
+          <div class="download-band">
+            <div>
+              <div class="dl-brand"><span class="brand-mark" style="width:30px;height:30px;font-size:16px">☾</span> COVE HUB</div>
+              <h3>Download the Cove Hub</h3>
+              <p>All your Cove games and tools in one place. One account, one launcher — Meadow Bound installs through the Hub, and everything new lands there first.</p>
+              <div class="dl-actions"><a class="btn primary big" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download for Windows</a><a class="btn big" href="register.html" style="text-decoration:none">Create an account</a></div>
+            </div>
+            <div class="hub-ui"><div class="hub-top"><span>◉ Cove Hub</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>🌾 Meadow Bound</b><span>0.13.0 · Installed</span><br><button>▶ Play</button></div><div class="hub-game"><b>⚔️ Questboard</b><span>Open in browser</span><br><button>Open</button></div><div class="hub-game"><b>🔨 Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>🚪 Room 303</b><span>With RKS · In dev</span><br><button>View</button></div></div></div>
+          </div>
+
+          <footer class="site-footer">
+            <div class="foot-links">
+              <nav><a href="about.html">About</a><a href="projects.html">Projects</a><a href="register.html">Create account</a><a href="devlog-meadowbound-v070.html">Devlog</a><a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Patreon</a><a href="https://discord.gg/GeEUK3FACP" target="_blank" rel="noopener">Discord</a></nav>
+              <span>🌐 English (US) ▾</span>
+            </div>
+            <div class="foot-bottom"><span>☾ Crescent Cove — Forge &amp; Luna · thecrescentcove.com</span><span>Questboard · Meadow Bound · Forge Bound · Room 303 · Glissando</span></div>
+          </footer>
+
         </div>
-        <ul class="hero-facts">
-          <li><strong>8</strong><span>Projects</span></li>
-          <li><strong>4</strong><span>Tools &amp; Apps</span></li>
-          <li><strong>1</strong><span>Small Crew</span></li>
-        </ul>
-      </div>
-      <figure class="hero-art" style="margin:0">
-        <div class="hero-frame">
-          <img src="assets/hero-cove.webp" alt="Watercolor illustration of a moonlit cove: an ivory crescent moon over deep navy water, with a small forge and lanterns glowing gold on the shore" />
-        </div>
-        <figcaption>The cove at night — moon up, forge lit, work underway.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-
-  <!-- PROJECTS -->
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="gold-rule" />
-        <h2>Projects</h2>
-        <p>Everything in the works at the Cove — games in development, and the tools built alongside them.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">CH</div>
-            <span class="status status-dev">In private testing</span>
-          </div>
-          <p class="type">Launcher</p>
-          <h3>Crescent Cove Hub</h3>
-          <p class="desc">One launcher for every Cove game. Download the Hub, create your Cove account, and install Meadow Bound today — sign in to Meadow Bound right in the Hub with your email and Play straight into the game. New in 0.6.0: one Cove account everywhere. Redeem access codes in the Hub to unlock games, and create your account right here on the site. Forge Bound joins it shortly.</p>
-          <a class="card-link" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Download the Hub for Windows <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">MB</div>
-            <span class="status status-dev">In private testing</span>
-          </div>
-          <p class="type">Game</p>
-          <h3>Meadow Bound</h3>
-          <p class="desc">A cozy little MMO where somebody steals your chicken, and that becomes your whole personality.</p>
-          <a class="card-link" href="meadow-bound.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">FL</div>
-            <span class="status status-live">Available now</span>
-          </div>
-          <p class="type">Tool</p>
-          <h3>Forge's Ledger</h3>
-          <p class="desc">A WoW addon + companion app that tracks every alt, every profession, every coin.</p>
-          <a class="card-link" href="forges-ledger.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">FC</div>
-            <span class="status status-live">Available now</span>
-          </div>
-          <p class="type">Tool</p>
-          <h3>Forge's Chronicle</h3>
-          <p class="desc">An automatic adventure journal for World of Warcraft: your firsts, milestones and chapters, written down as they happen.</p>
-          <a class="card-link" href="https://www.curseforge.com/wow/addons/forges-chronicle" rel="noopener">Get it on CurseForge <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">PL</div>
-            <span class="status status-live">Available now</span>
-          </div>
-          <p class="type">Tool</p>
-          <h3>PUG Lyfe</h3>
-          <p class="desc">A private journal of the players you group with in World of Warcraft. Rate them, leave a note, and get a quiet reminder when you meet them again.</p>
-          <a class="card-link" href="https://www.curseforge.com/wow/addons/pug-lyfe" rel="noopener">Get it on CurseForge <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">QB</div>
-            <span class="status status-live">Available now</span>
-          </div>
-          <p class="type">Tool</p>
-          <h3>Questboard</h3>
-          <p class="desc">Your life and your projects, run like a quest log. The web app is live now.</p>
-          <a class="card-link" href="questboard.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">HM</div>
-            <span class="status status-dev">In development</span>
-          </div>
-          <p class="type">Game</p>
-          <h3>Hollow March</h3>
-          <p class="desc">A turn-based roguelite about a lantern, a long road, and everyone who ever stopped walking it.</p>
-          <a class="card-link" href="hollow-march.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">EV</div>
-            <span class="status status-dev">In development</span>
-          </div>
-          <p class="type">Game</p>
-          <h3>Echoes of the Shattered Veil</h3>
-          <p class="desc">A shattered world, a knight with fire at her back, and the veil between.</p>
-          <a class="card-link" href="echoes-of-the-shattered-veil.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="mono" aria-hidden="true">BA</div>
-            <span class="status status-dev">In development</span>
-          </div>
-          <p class="type">Game</p>
-          <h3>Beyond the Broken Accord</h3>
-          <p class="desc">Six nations signed a peace. Somebody just broke it.</p>
-          <a class="card-link" href="beyond-the-broken-accord.html">Visit the project page <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-      <p style="margin-top:20px;max-width:640px">Hub testing build (Windows, 76 MB): the file is not code-signed yet, so Windows may show a SmartScreen prompt — choose “More info”, then “Run anyway”. New here? Create your Crescent Cove account right in the Hub — that one account signs you in to every Cove game. Meadow Bound asks for your game login itself when it launches.</p>
-    </div>
-  </section>
-
-  <!-- STUDIO -->
-  <section class="studio">
-    <div class="wrap studio-in" style="padding-top:72px;padding-bottom:72px">
-      <div>
-        <hr class="gold-rule" />
-        <h2>Built at the Cove</h2>
-        <p>Crescent Cove is an independent studio with a simple way of working: make it by hand, show the work as it happens, and let the people who play it help shape where it goes.</p>
-        <p>Games come first — but the Cove also builds its own tools along the way, from a task board that runs like a quest log to a ledger that keeps a whole roster of characters in order.</p>
-      </div>
-      <ul class="principles">
-        <li>
-          <span class="num">01</span>
-          <div><strong>Made by a small crew</strong><span>Every project is designed, built, and tested by the same few hands.</span></div>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div><strong>Built in the open</strong><span>Devlogs, videos, and works-in-progress are shared as the games take shape.</span></div>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div><strong>Community at the shore</strong><span>Testers, supporters, and friends gather in the Discord and on Patreon.</span></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- DEVLOG / PATREON -->
-  <section class="block" id="devlog">
-    <div class="wrap">
-      <div class="section-head">
-        <hr class="gold-rule" />
-        <h2>Follow Along</h2>
-        <p>New builds, honest progress, and the occasional hard lesson — straight from the workbench.</p>
-      </div>
-      <div class="duo">
-        <div class="duo-card duo-devlog">
-          <h3>Read the Devlog</h3>
-          <p>Follow each project as it grows — design notes, build updates, and what changed, and why, along the way.</p>
-          <a class="btn btn-navy" href="devlog-meadowbound-v070.html">Browse the Devlog</a>
-        </div>
-        <div class="duo-card duo-patreon">
-          <h3>Support on Patreon</h3>
-          <p>Patreon keeps the forge lit. Supporters get devlog posts, behind-the-scenes updates, and a front-row seat to every launch.</p>
-          <a class="btn btn-ivory" href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Visit the Patreon</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- FOOTER -->
-<footer class="site">
-  <div class="wrap footer-in">
-    <div class="footer-brand">
-      <a class="brand" href="index.html" aria-label="Crescent Cove — home">
-        <img class="brand-logo" src="assets/crescent-cove-logo.png" alt="" width="36" height="36" />
-        <span>
-          <span class="brand-name">Crescent Cove</span>
-          <span class="brand-sub">Indie Game Studio</span>
-        </span>
-      </a>
-      <p>A small indie game studio making heartfelt games and handy tools, one moonlit build at a time.</p>
-    </div>
-    <div>
-      <h4>Explore</h4>
-      <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="devlog-meadowbound-v070.html">Devlog</a>
-      <a href="register.html">Create account</a></li>
-        <li><a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Patreon</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Community</h4>
-      <a class="discord-btn" href="https://discord.gg/GeEUK3FACP" target="_blank" rel="noopener">
-        <svg width="20" height="15" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M20.32 1.9A19.8 19.8 0 0 0 15.37.03a.22.22 0 0 0-.23.13 13.6 13.6 0 0 1-1.87 2.87 15.9 15.9 0 0 0-2.54 0A13.6 13.6 0 0 1 8.86.16.22.22 0 0 0 8.63.03 19.7 19.7 0 0 0 3.68 1.9a.24.24 0 0 0-.11.09C.45 6.67-.27 11.28.1 15.83a.24.24 0 0 0 .09.16 20 20 0 0 0 6.03 3.04.24.24 0 0 0 .25-.1c.46-.63.87-1.3 1.22-2a.24.24 0 0 0-.13-.33 12 12 0 0 1-1.87-.9.24.24 0 0 1-.03-.39c.13-.1.25-.2.37-.29a.24.24 0 0 1 .25-.03c3.93 1.8 8.18 1.8 12.05 0a.24.24 0 0 1 .25.03c.12.1.24.2.37.3a.24.24 0 0 1-.03.38c-.6.35-1.22.64-1.87.9a.24.24 0 0 0-.13.33c.36.7.77 1.37 1.22 2a.24.24 0 0 0 .25.1 20 20 0 0 0 6.03-3.05.24.24 0 0 0 .09-.16c.45-5.22-.64-9.8-3.47-13.77a.2.2 0 0 0-.1-.09ZM8.02 12.33c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.17 1.1 2.15 2.42c0 1.34-.95 2.42-2.15 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.17 1.1 2.15 2.42c0 1.34-.95 2.42-2.15 2.42Z"/></svg>
-        Join the Discord
-      </a>
-      <p class="discord-note">discord.gg/GeEUK3FACP — say hello, follow the builds, and help test what's next.</p>
-      <ul class="footer-links" style="margin-top:18px">
-        <li><a href="https://www.instagram.com/crescentcovestudio" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.threads.com/@crescentcovestudio" target="_blank" rel="noopener">Threads</a></li>
-        <li><a href="https://www.youtube.com/@crescentcovestudio" target="_blank" rel="noopener">YouTube</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Crescent Cove. All rights reserved.</span>
-    <span>Set sail · forge on</span>
-  </div>
-</footer>
-
+<p class="dl-note">Hub testing build for Windows (76 MB): the file is not code-signed yet, so Windows may show a SmartScreen prompt — choose “More info”, then “Run anyway”. Meadow Bound installs through the Hub only. A Mac Hub is packaged and on its way; Meadow Bound itself is Windows through the Hub for now.</p>
 <script>
-  (function(){
-    var toggle = document.getElementById('navToggle');
-    var nav = document.getElementById('mainNav');
-    toggle.addEventListener('click', function(){
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var hero=document.getElementById('hero');
+  var EXE='https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe';
+  var slides=[
+    {badge:'Meadow Bound · 0.13.0 Live — 0.14.0 in build',title:'A cozy world is<br><span>growing in the Cove.</span>',sub:'Farm, take villager quests, build a homestead, and wander — Meadow Bound is simple and cozy by design, and it all starts with one Hub account.',cta:'Play via the Hub — Free',cta2:'See what\u2019s new',href:EXE,href2:'meadow-bound.html'},
+    {badge:'Questboard · 0.1.11 Live',title:'Turn your crew\u2019s work<br><span>into quests.</span>',sub:'A gamified board for small crews — columns, archiving, themes, and XP. Personal is free, Team is $7/mo per workspace, and 0.1.11 shipped Dec 18.',cta:'Try Questboard Free',cta2:'See a board',href:'https://questboard.thecrescentcove.com',href2:'questboard.html'},
+    {badge:'Cove Hub · 0.6.0 Live',title:'Every Cove game,<br><span>one launcher.</span>',sub:'Sign in once, install what you own, jump straight in. Website registration, access codes, and redeem are live.',cta:'Download the Hub — Free',cta2:'How the Hub works',href:EXE,href2:'#hub'}
+  ];
+  var cur=0;
+  function showSlide(n){
+    cur=(n+slides.length)%slides.length;
+    var s=slides[cur];
+    hero.setAttribute('data-slide',cur);
+    document.getElementById('heroBadge').textContent=s.badge;
+    document.getElementById('heroTitle').innerHTML=s.title;
+    document.getElementById('heroSub').textContent=s.sub;
+    var c1=document.getElementById('heroCta'), c2=document.getElementById('heroCta2');
+    c1.textContent=s.cta; c1.setAttribute('href',s.href);
+    c2.textContent=s.cta2; c2.setAttribute('href',s.href2);
+    document.querySelectorAll('#carDots i').forEach(function(d,i){d.classList.toggle('on',i===cur)});
+  }
+  document.getElementById('carPrev').addEventListener('click',function(){showSlide(cur-1)});
+  document.getElementById('carNext').addEventListener('click',function(){showSlide(cur+1)});
+  document.querySelectorAll('#carDots i').forEach(function(d){
+    d.addEventListener('click',function(){showSlide(parseInt(d.getAttribute('data-slide-dot'),10))});
+  });
+  document.querySelectorAll('#featFilters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#featFilters button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var f=b.getAttribute('data-filter');
+      document.querySelectorAll('#tiles .tile').forEach(function(t){
+        t.classList.toggle('hidden',f!=='all'&&t.getAttribute('data-cat')!==f);
+      });
     });
-    nav.addEventListener('click', function(e){
-      if (e.target.tagName === 'A' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded','false');
-      }
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  })();
+  });
 </script>
 </body>
 </html>
