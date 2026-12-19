@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" type="image/png" href="assets/crescent-cove-logo.png"/>
-<title>Crescent Cove — Indie Game Studio</title>
+<title>Crescent Cove, Indie Game Studio</title>
 <meta name="description" content="Crescent Cove is an indie studio building games and tools: Meadow Bound, Questboard, and the Crescent Cove Hub. Forged under a crescent moon."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,8 +41,8 @@
 
   /* --- Blizzard-style cinematic hero carousel --- */
   .hero{position:relative;margin:12px;border-radius:var(--s-radius);overflow:hidden;min-height:430px;display:flex;align-items:center;color:#fff;background:#101820}
-  .hero-bg{position:absolute;inset:0;transition:opacity .4s ease;background:linear-gradient(100deg,rgba(8,14,10,.88) 30%,rgba(8,14,10,.25) 65%,rgba(8,14,10,.05)),linear-gradient(160deg,#274d2d 0%,#5d8a3c 45%,#e9b44c 130%)}
-  .hero[data-slide="1"] .hero-bg{background:linear-gradient(100deg,rgba(16,8,2,.9) 30%,rgba(16,8,2,.3) 65%,rgba(16,8,2,.05)),linear-gradient(160deg,#3a1c07 0%,#8a4416 50%,#ff7a1f 135%)}
+  .hero-bg{position:absolute;inset:0;transition:opacity .4s ease;background:linear-gradient(100deg,rgba(8,14,10,.88) 30%,rgba(8,14,10,.45) 65%,rgba(8,14,10,.18)),url('images/02-hamlet.png') center/cover no-repeat,linear-gradient(160deg,#274d2d 0%,#5d8a3c 45%,#e9b44c 130%)}
+  .hero[data-slide="1"] .hero-bg{background:linear-gradient(100deg,rgba(16,8,2,.92) 30%,rgba(16,8,2,.55) 65%,rgba(16,8,2,.25)),url('assets/questboard/board-view.png') center/cover no-repeat,linear-gradient(160deg,#3a1c07 0%,#8a4416 50%,#ff7a1f 135%)}
   .hero[data-slide="2"] .hero-bg{background:linear-gradient(100deg,rgba(4,12,18,.9) 30%,rgba(4,12,18,.3) 65%,rgba(4,12,18,.05)),linear-gradient(160deg,#0d2b3a 0%,#14666b 55%,#57c7bd 140%)}
   .hero-moon{position:absolute;right:9%;top:12%;width:74px;height:74px;border-radius:50%;background:#fff6d8;box-shadow:-20px 6px 0 0 rgba(16,24,32,.9);opacity:.95}
   .hero-content{position:relative;z-index:2;padding:44px 64px;max-width:640px}
@@ -77,7 +77,6 @@
   .tile.hidden{display:none}
   .tile-art{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
   .tile-badge{position:absolute;top:10px;left:10px;background:#0b0d12;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.35)}
-  .tile-art .art-icon{font-size:44px;line-height:1;margin-bottom:auto;padding-top:26px;text-align:center;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
   .tile-art .art-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.55)}
   .tile-art .art-sub{font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.85;text-transform:uppercase;margin-top:4px}
   .art-meadow{background:linear-gradient(180deg,#7fb069 0%,#3d6b35 58%,#1d3320 100%)}
@@ -102,7 +101,7 @@
   .panel h4{margin:0 0 8px;font-size:17px}
   .panel p{color:var(--s-muted);font-size:14px;margin:0}
   .panel ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px}
-  .panel li:before{content:"✓ ";color:var(--s-accent);font-weight:800}
+  .panel li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--s-accent);margin-right:9px;vertical-align:2px}
   /* Hub mock */
   .hub-ui{background:#0b0d12;color:#eef0ff;border-radius:12px;padding:14px}
     .hub-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9;margin-bottom:12px}
@@ -147,6 +146,12 @@
   }
 
   .caption{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+  .tile-art img.art-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tile-art .art-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.6))}
+  .tile-art .art-title,.tile-art .art-sub{position:relative}
+  .shot{width:100%;height:auto;border-radius:10px;display:block}
+  .brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
+  .brand-mark{background:none;overflow:hidden}
   
 </style>
 </head>
@@ -154,28 +159,28 @@
 <div class="site" data-theme="guild">
 
           <nav class="site-nav">
-            <div class="brand"><span class="brand-mark">☾</span> Crescent Cove</div>
-            <div class="nav-links"><a href="meadow-bound.html">Meadow Bound <i>▾</i></a><a href="questboard.html">Questboard <i>▾</i></a><a href="projects.html">Forge Bound <i>▾</i></a><a href="projects.html">Room 303 <i>▾</i></a><a href="#shop">Shop</a></div>
-            <div class="nav-right"><a class="nav-util hideS" href="about.html">About</a><a class="nav-util hideS" href="register.html">👤 Account <i style="font-style:normal;font-size:10px;opacity:.7">▾</i></a><a class="nav-cta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none"><i>⬇</i> Download Hub</a></div>
+            <div class="brand"><span class="brand-mark"><img src="assets/crescent-cove-logo.png" alt="Crescent Cove logo"></span> Crescent Cove</div>
+            <div class="nav-links"><a href="meadow-bound.html">Meadow Bound</a><a href="questboard.html">Questboard</a><a href="projects.html">Forge Bound</a><a href="projects.html">Room 303</a><a href="#shop">Shop</a></div>
+            <div class="nav-right"><a class="nav-util hideS" href="about.html">About</a><a class="nav-util hideS" href="register.html">Account</a><a class="nav-cta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download Hub</a></div>
           </nav>
 
           <div class="hero" id="hero" data-slide="0">
             <div class="hero-bg"></div>
             <div class="hero-moon"></div>
-            <button class="car-arrow prev" id="carPrev" aria-label="Previous slide">‹</button>
+            <button class="car-arrow prev" id="carPrev" aria-label="Previous slide" style="font-size:11px;font-weight:800">Prev</button>
             <div class="hero-content">
-              <span class="hero-badge" id="heroBadge">Meadow Bound · 0.13.0 Live — 0.14.0 in build</span>
+              <span class="hero-badge" id="heroBadge">Meadow Bound · 0.13.0 Live, 0.14.0 in build</span>
               <h2 id="heroTitle">A cozy world is<br><span>growing in the Cove.</span></h2>
-              <p id="heroSub">Farm, take villager quests, build a homestead, and wander — Meadow Bound is simple and cozy by design, and it all starts with one Hub account.</p>
-              <div class="hero-actions"><a class="btn primary" id="heroCta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Play via the Hub — Free</a><a class="btn" id="heroCta2" href="meadow-bound.html" style="text-decoration:none">See what's new</a></div>
+              <p id="heroSub">Farm, take villager quests, build a homestead, and wander. Meadow Bound is simple and cozy by design, and it all starts with one Hub account.</p>
+              <div class="hero-actions"><a class="btn primary" id="heroCta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Play through the Hub</a><a class="btn" id="heroCta2" href="meadow-bound.html" style="text-decoration:none">See what's new</a></div>
             </div>
-            <button class="car-arrow next" id="carNext" aria-label="Next slide">›</button>
+            <button class="car-arrow next" id="carNext" aria-label="Next slide" style="font-size:11px;font-weight:800">Next</button>
             <div class="car-dots" id="carDots"><i class="on" data-slide-dot="0"></i><i data-slide-dot="1"></i><i data-slide-dot="2"></i></div>
           </div>
 
-          <div class="ticker"><span><i>●</i> Questboard 0.1.11 — Live</span><span><i>●</i> Meadow Bound 0.13.0 — Live · 0.14.0 in build</span><span><i>●</i> Cove Hub 0.6.0 — Live · Mac 0.6.1 packaged</span><span>✦ Etsy: CrescentCoveGoods — 5 listings</span></div>
+          <div class="ticker"><span>Questboard 0.1.11 · Live</span><span>Meadow Bound 0.13.0 · Live, 0.14.0 in build</span><span>Cove Hub 0.6.0 · Live, Mac 0.6.1 packaged</span><span>Etsy: CrescentCoveGoods · 5 listings live</span></div>
 
-          <!-- FEATURED — Blizzard-style tile grid -->
+          <!-- FEATURED: tile grid -->
           <section class="section" id="featured" style="border-top:0;padding-top:6px">
             <div class="feat-head">
               <h3>Featured Games &amp; Tools</h3>
@@ -188,27 +193,27 @@
             </div>
             <div class="tiles" id="tiles">
               <a class="tile tile-link" data-cat="games" href="meadow-bound.html">
-                <div class="tile-art art-meadow"><span class="tile-badge">LIVE</span><span class="art-icon">🌾</span><span class="art-title">Meadow<br>Bound</span><span class="art-sub">The Cove's farm country</span></div>
-                <h4>Meadow Bound</h4><span class="genre">Cozy MMO</span><span class="plats">☾ Hub · Windows</span>
+                <div class="tile-art art-meadow"><img class="art-photo" src="assets/meadow/homestead.png" alt="Meadow Bound gameplay: a character at their homestead"><span class="art-shade"></span><span class="tile-badge">LIVE</span><span class="art-title">Meadow<br>Bound</span><span class="art-sub">A cozy farming MMO</span></div>
+                <h4>Meadow Bound</h4><span class="genre">Cozy MMO</span><span class="plats">Hub · Windows</span>
               </a>
               <a class="tile tile-link" data-cat="tools" href="questboard.html">
-                <div class="tile-art art-quest"><span class="tile-badge">LIVE</span><span class="art-icon">⚔️</span><span class="art-title">Quest<br>board</span><span class="art-sub">Quests for small crews</span></div>
-                <h4>Questboard</h4><span class="genre">Crew Board Tool</span><span class="plats">Web · Free / Team $7</span>
+                <div class="tile-art art-quest"><img class="art-photo" src="assets/questboard/board-view.png" alt="A Questboard board with quests arranged in columns"><span class="art-shade"></span><span class="tile-badge">LIVE</span><span class="art-title">Quest<br>board</span><span class="art-sub">Quests for small crews</span></div>
+                <h4>Questboard</h4><span class="genre">Crew Board Tool</span><span class="plats">Web · Personal free, Team $7/mo</span>
               </a>
               <a class="tile tile-link" data-cat="games" href="projects.html">
-                <div class="tile-art art-forge"><span class="tile-badge">IN DEV</span><span class="art-icon">🔨</span><span class="art-title">Forge<br>Bound</span><span class="art-sub">Bosses drop parts, not gear</span></div>
-                <h4>Forge Bound</h4><span class="genre">MMO · UE 5.8</span><span class="plats">☾ Hub · In development</span>
+                <div class="tile-art art-forge"><span class="tile-badge">IN DEV</span><span class="art-title">Forge<br>Bound</span><span class="art-sub">Bosses drop parts, not gear</span></div>
+                <h4>Forge Bound</h4><span class="genre">MMO · UE 5.8</span><span class="plats">Hub · In development</span>
               </a>
               <a class="tile tile-link" data-cat="games" href="projects.html">
-                <div class="tile-art art-room"><span class="tile-badge">IN DEV</span><span class="art-icon">🚪</span><span class="art-title">Room<br>303</span><span class="art-sub">Built with RKS</span></div>
-                <h4>Room 303</h4><span class="genre">Horror · UE 5.6</span><span class="plats">☾ Hub · In development</span>
+                <div class="tile-art art-room"><span class="tile-badge">IN DEV</span><span class="art-title">Room<br>303</span><span class="art-sub">A horror game, built with RKS</span></div>
+                <h4>Room 303</h4><span class="genre">Horror · UE 5.6</span><span class="plats">Hub · In development</span>
               </a>
               <a class="tile tile-link" data-cat="tools" href="projects.html">
-                <div class="tile-art art-glis"><span class="tile-badge">PROTOTYPE</span><span class="art-icon">🎵</span><span class="art-title">Gliss<br>ando</span><span class="art-sub">Your music, one tap away</span></div>
-                <h4>Glissando</h4><span class="genre">Music PWA</span><span class="plats">Installable · QA Pass</span>
+                <div class="tile-art art-glis"><span class="tile-badge">PROTOTYPE</span><span class="art-title">Gliss<br>ando</span><span class="art-sub">Your Spotify, in a simple player</span></div>
+                <h4>Glissando</h4><span class="genre">Music Player</span><span class="plats">Installable · In development</span>
               </a>
               <a class="tile tile-link" data-cat="shop" href="https://www.etsy.com/shop/CrescentCoveGoods">
-                <div class="tile-art art-shop"><span class="tile-badge">5 LIVE</span><span class="art-icon">🃏</span><span class="art-title">Cove<br>Goods</span><span class="art-sub">Hand-drawn, made here</span></div>
+                <div class="tile-art art-shop"><span class="tile-badge">5 LIVE</span><span class="art-title">Cove<br>Goods</span><span class="art-sub">Hand-drawn, made here</span></div>
                 <h4>CrescentCoveGoods</h4><span class="genre">Etsy Shop</span><span class="plats">Digital printable decks</span>
               </a>
             </div>
@@ -217,29 +222,30 @@
 
           <!-- HUB -->
           <section class="section" id="hub">
-            <div class="section-head"><div><div class="tag">Start here</div><h3>The Cove Hub</h3><p>The front door. Sign in once, install what you own, jump straight in — no separate logins per game.</p></div><span class="pill">0.6.0 Live · Slice P</span></div>
+            <div class="section-head"><div><div class="tag">Start here</div><h3>The Cove Hub</h3><p>The front door. Sign in once, install what you own, jump straight in, no separate logins per game.</p></div><span class="pill">0.6.0 Live for Windows · Mac 0.6.1 on its way</span></div>
             <div class="split">
-              <div class="panel"><h4>One account across the Cove</h4><p>Website registration, access codes &amp; redeem, and Meadow Cove sign-in were proven live Dec 16 — with a real sign-in test on launch day.</p><ul><li>One sign-in for every Cove game</li><li>Optional per-game installs</li><li>Crew &amp; chat built into the Hub</li><li>Paid licences and the Harborside layout — next</li></ul><div class="hero-actions"><a class="btn primary" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download the Hub for Windows</a><a class="btn section-btn" href="register.html" style="text-decoration:none">Create your account</a></div></div>
-              <div class="hub-ui"><div class="hub-top"><span>◉ Cove Hub — Signed in as Forge</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>🌾 Meadow Bound</b><span>0.13.0 · Installed</span><br><button>▶ Play</button></div><div class="hub-game"><b>⚒️ Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>👻 Room 303</b><span>With RKS · In dev</span><br><button>View</button></div><div class="hub-game"><b>＋ Redeem code</b><span>Access codes live</span><br><button>Redeem</button></div></div></div>
+              <div class="panel"><h4>One account across the Cove</h4><p>Registration on this website, access codes, and sign-in all went live on December 16, tested with real accounts on the day.</p><ul><li>One sign-in for every Cove game</li><li>Install only the games you want</li><li>Friends list and chat built into the Hub</li><li>Mac Hub 0.6.1 is packaged and on its way</li></ul><div class="hero-actions"><a class="btn primary" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download the Hub for Windows</a><a class="btn section-btn" href="register.html" style="text-decoration:none">Create your account</a></div></div>
+              <div class="hub-ui"><div class="hub-top"><span>Cove Hub · Signed in as Forge</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>Meadow Bound</b><span>0.13.0 · Installed</span><br><button>Play</button></div><div class="hub-game"><b>Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>Room 303</b><span>With RKS · In dev</span><br><button>View</button></div><div class="hub-game"><b>Redeem code</b><span>Access codes live</span><br><button>Redeem</button></div></div></div>
             </div>
           </section>
 
           <!-- QUESTBOARD -->
           <section class="section" id="questboard">
-            <div class="section-head"><div><div class="tag">For small crews</div><h3>Questboard</h3><p>A gamified Kanban that turns a crew's work into quests. The app is the centre of truth — boards, themes, and XP included.</p></div><span class="pill">Personal Free · Team $7/mo / workspace</span></div>
+            <div class="section-head"><div><div class="tag">For small crews</div><h3>Questboard</h3><p>A work board that turns a small crew's tasks into quests, with boards, themes, and XP.</p></div><span class="pill">Personal Free · Team $7/mo / workspace</span></div>
             <div class="split">
-              <div class="panel"><div class="kanban"><div class="col"><h5>Backlog</h5><div class="kcard"><b>Design Harborside screen</b><span>Cove Kit · Life pack</span></div><div class="kcard"><b>Deck back — full bleed</b><span>Etsy decks</span></div></div><div class="col"><h5>In Quest</h5><div class="kcard"><b>Columns + Archive</b><span>Saga · shipped in 0.1.11</span><div class="xp"><i style="width:68%"></i></div></div><div class="kcard"><b>Mac Hub 0.6.1 release</b><span>Rose</span></div></div><div class="col"><h5>Done ⚑</h5><div class="kcard"><b>0.1.11 shipped</b><span>Dec 18 · +120 XP</span></div><div class="kcard"><b>12 theme packs unlocked</b><span>Test workspace</span></div></div></div></div>
-              <div class="panel"><h4>Why crews pick it up fast</h4><p>It looks like a game, works like a board. Columns + archiving shipped in 0.1.11 on Dec 18 — QA pass, merged and live-verified.</p><ul><li>Free for personal use</li><li>12 theme packs — Guild Hall included</li><li>Main board: “The Crescent Cove” on Agency</li><li><a href="https://questboard.thecrescentcove.com">Open Questboard</a> · <a href="questboard.html">About Questboard</a></li></ul></div>
+              <div class="panel"><img class="shot" src="assets/questboard/board-view.png" alt="A real Questboard board, with quests arranged in columns"><p class="caption">A live Questboard board, quests in columns.</p></div>
+              <div class="panel"><h4>Why crews pick it up fast</h4><p>It looks like a game and works like a board. Version 0.1.11 shipped on December 18, with custom columns and archiving.</p><ul><li>Free for personal use</li><li>Theme packs, Guild Hall included</li><li>A Today view and quick capture for daily work</li><li><a href="https://questboard.thecrescentcove.com">Open Questboard</a> · <a href="questboard.html">About Questboard</a></li></ul></div>
             </div>
           </section>
 
           <!-- MEADOW -->
           <section class="section" id="meadow">
-            <div class="section-head"><div><div class="tag">Cozy MMO · Unity</div><h3>Meadow Bound</h3><p>Farm, take villager quests, build a homestead, and wander — simple and cozy by design, at your own pace.</p></div><span class="pill">0.13.0 Live · 0.14.0 RC in build</span></div>
+            <div class="section-head"><div><div class="tag">Cozy MMO · Unity</div><h3>Meadow Bound</h3><p>Farm, take villager quests, build a homestead, and wander. Simple and cozy by design, at your own pace.</p></div><span class="pill">0.13.0 Live · 0.14.0 in build</span></div>
+            <img class="shot" src="images/meadow-bound-two-players-chat-gathering-2026-10-23.png" alt="Two Meadow Bound players chatting while gathering in the wilds" style="margin-bottom:12px">
             <div class="grid3">
-              <div class="prod"><div class="icon">🌾</div><h4>Farm &amp; Homestead</h4><p>Gathering nodes live in the wilderness only — never in towns. Automation contraptions are a progression pillar.</p><footer><span>Core loop</span><span class="pill">Live</span></footer></div>
-              <div class="prod"><div class="icon">🎒</div><h4>Gear, simplified</h4><p>Seven slots, roomy bags. The simplification is merged and rides the next client release with the login fix.</p><footer><span>0.14.0</span><span class="pill">In build</span></footer></div>
-              <div class="prod"><div class="icon">⚔️</div><h4>Basic combat, done well</h4><p>Improve, don't redo — combat &amp; crafting stay familiar while spawn zones and the environment pass land.</p><footer><span>Windows</span><span class="pill">Via Hub only</span></footer></div>
+              <div class="prod"><h4>Farm &amp; Homestead</h4><p>Gathering happens out in the wilderness, never in town. Better tools and farm machines come as you progress.</p><footer><span>Core loop</span><span class="pill">Live</span></footer></div>
+              <div class="prod"><h4>Gear, simplified</h4><p>Seven gear slots and proper bags. The simpler gear setup arrives in 0.14.0, along with the fix for the create-a-character hang.</p><footer><span>0.14.0</span><span class="pill">In build</span></footer></div>
+              <div class="prod"><h4>Basic combat, done well</h4><p>Simple fights and crafting, kept familiar. New spawn zones and a fuller world arrive in 0.14.0.</p><footer><span>Windows</span><span class="pill">Via Hub only</span></footer></div>
             </div>
           </section>
 
@@ -247,41 +253,41 @@
           <section class="section" id="shop">
             <div class="section-head"><div><div class="tag">Shop &amp; tools</div><h3>Made in the Cove, sold in the Cove</h3></div></div>
             <div class="grid3">
-              <div class="prod"><div class="icon">🃏</div><h4>CrescentCoveGoods — Etsy</h4><p>Hand-drawn tabletop decks, digital printable first. Five live listings. Every image reviewed by Forge before it ships.</p><footer><span>Etsy</span><span class="pill">5 live</span></footer></div>
-              <div class="prod"><div class="icon">🧩</div><h4>Modular Asset Packs</h4><p>Every game system is modular / prefab-based — packaged as sellable Unity Asset Store packs, proven in our own games.</p><footer><span>Unity</span><span class="pill">Roadmap</span></footer></div>
-              <div class="prod"><div class="icon">🗂️</div><h4>Cove Kit</h4><p>The modular dashboard UI kit behind our apps — 14 screens including the Life pack, specced and waiting on Questboard's backlog.</p><footer><span>UI Kit</span><span class="pill">Specced</span></footer></div>
+              <div class="prod"><h4>CrescentCoveGoods, on Etsy</h4><p>Hand-drawn card decks you print at home. Five decks are live now, and every picture is checked by hand before it goes up.</p><footer><span>Etsy</span><span class="pill">5 live</span></footer></div>
+              <div class="prod"><h4>Modular Asset Packs</h4><p>Our game systems are built as separate pieces we can reuse and sell as Unity packs. Our own games test them first.</p><footer><span>Unity</span><span class="pill">In development</span></footer></div>
+              <div class="prod"><h4>Cove Kit</h4><p>A dashboard kit for our apps: 14 screens planned, including a Life pack. It is designed and waiting its turn to be built.</p><footer><span>UI Kit</span><span class="pill">Planned</span></footer></div>
             </div>
           </section>
 
-          <!-- DOWNLOAD BAND — Blizzard-style launcher band -->
+          <!-- DOWNLOAD BAND: launcher band -->
           <div class="download-band">
             <div>
-              <div class="dl-brand"><span class="brand-mark" style="width:30px;height:30px;font-size:16px">☾</span> COVE HUB</div>
+              <div class="dl-brand"><span class="brand-mark" style="width:30px;height:30px"><img src="assets/crescent-cove-logo.png" alt="Crescent Cove logo"></span> COVE HUB</div>
               <h3>Download the Cove Hub</h3>
-              <p>All your Cove games and tools in one place. One account, one launcher — Meadow Bound installs through the Hub, and everything new lands there first.</p>
+              <p>All your Cove games and tools in one place. One account, one launcher. Meadow Bound installs through the Hub, and everything new lands there first.</p>
               <div class="dl-actions"><a class="btn primary big" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe" style="text-decoration:none">Download for Windows</a><a class="btn big" href="register.html" style="text-decoration:none">Create an account</a></div>
             </div>
-            <div class="hub-ui"><div class="hub-top"><span>◉ Cove Hub</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>🌾 Meadow Bound</b><span>0.13.0 · Installed</span><br><button>▶ Play</button></div><div class="hub-game"><b>⚔️ Questboard</b><span>Open in browser</span><br><button>Open</button></div><div class="hub-game"><b>🔨 Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>🚪 Room 303</b><span>With RKS · In dev</span><br><button>View</button></div></div></div>
+            <div class="hub-ui"><div class="hub-top"><span>Cove Hub</span><span>Windows</span></div><div class="hub-games"><div class="hub-game"><b>Meadow Bound</b><span>0.13.0 · Installed</span><br><button>Play</button></div><div class="hub-game"><b>Questboard</b><span>Open in browser</span><br><button>Open</button></div><div class="hub-game"><b>Forge Bound</b><span>In development</span><br><button>Wishlist</button></div><div class="hub-game"><b>Room 303</b><span>With RKS · In dev</span><br><button>View</button></div></div></div>
           </div>
 
           <footer class="site-footer">
             <div class="foot-links">
               <nav><a href="about.html">About</a><a href="projects.html">Projects</a><a href="register.html">Create account</a><a href="devlog-meadowbound-v070.html">Devlog</a><a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Patreon</a><a href="https://discord.gg/GeEUK3FACP" target="_blank" rel="noopener">Discord</a></nav>
-              <span>🌐 English (US) ▾</span>
+              <span>English (US)</span>
             </div>
-            <div class="foot-bottom"><span>☾ Crescent Cove — Forge &amp; Luna · thecrescentcove.com</span><span>Questboard · Meadow Bound · Forge Bound · Room 303 · Glissando</span></div>
+            <div class="foot-bottom"><span>Crescent Cove, by Forge &amp; Luna · thecrescentcove.com</span><span>Questboard · Meadow Bound · Forge Bound · Room 303 · Glissando</span></div>
           </footer>
 
         </div>
 
-<p class="dl-note">Hub testing build for Windows (76 MB): the file is not code-signed yet, so Windows may show a SmartScreen prompt — choose “More info”, then “Run anyway”. Meadow Bound installs through the Hub only. A Mac Hub is packaged and on its way; Meadow Bound itself is Windows through the Hub for now.</p>
+<p class="dl-note">Hub testing build for Windows (76 MB): the file is not code-signed yet, so Windows may show a SmartScreen prompt. Choose "More info", then "Run anyway". Meadow Bound installs through the Hub only. A Mac Hub is packaged and on its way; Meadow Bound itself is Windows through the Hub for now.</p>
 <script>
   var hero=document.getElementById('hero');
   var EXE='https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe';
   var slides=[
-    {badge:'Meadow Bound · 0.13.0 Live — 0.14.0 in build',title:'A cozy world is<br><span>growing in the Cove.</span>',sub:'Farm, take villager quests, build a homestead, and wander — Meadow Bound is simple and cozy by design, and it all starts with one Hub account.',cta:'Play via the Hub — Free',cta2:'See what\u2019s new',href:EXE,href2:'meadow-bound.html'},
-    {badge:'Questboard · 0.1.11 Live',title:'Turn your crew\u2019s work<br><span>into quests.</span>',sub:'A gamified board for small crews — columns, archiving, themes, and XP. Personal is free, Team is $7/mo per workspace, and 0.1.11 shipped Dec 18.',cta:'Try Questboard Free',cta2:'See a board',href:'https://questboard.thecrescentcove.com',href2:'questboard.html'},
-    {badge:'Cove Hub · 0.6.0 Live',title:'Every Cove game,<br><span>one launcher.</span>',sub:'Sign in once, install what you own, jump straight in. Website registration, access codes, and redeem are live.',cta:'Download the Hub — Free',cta2:'How the Hub works',href:EXE,href2:'#hub'}
+    {badge:'Meadow Bound · 0.13.0 Live, 0.14.0 in build',title:'A cozy world is<br><span>growing in the Cove.</span>',sub:'Farm, take villager quests, build a homestead, and wander. Meadow Bound is simple and cozy by design, and it all starts with one Hub account.',cta:'Play through the Hub',cta2:'See what\u2019s new',href:EXE,href2:'meadow-bound.html'},
+    {badge:'Questboard · 0.1.11 Live',title:'Turn your crew\u2019s work<br><span>into quests.</span>',sub:'A gamified board for small crews: columns, archiving, themes, and XP. Personal is free, Team is $7/mo per workspace, and 0.1.11 shipped Dec 18.',cta:'Try Questboard Free',cta2:'See a board',href:'https://questboard.thecrescentcove.com',href2:'questboard.html'},
+    {badge:'Cove Hub · 0.6.0 Live',title:'Every Cove game,<br><span>one launcher.</span>',sub:'Sign in once, install what you own, jump straight in. Website registration, access codes, and redeem are live.',cta:'Download the Hub',cta2:'How the Hub works',href:EXE,href2:'#hub'}
   ];
   var cur=0;
   function showSlide(n){
