@@ -1,579 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meadow Bound — Crescent Cove</title>
-<meta name="description" content="Meadow Bound: a cozy little MMO about farm life, found family, and a stolen hen. In private testing at Crescent Cove.">
-<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" type="image/png" href="assets/crescent-cove-logo-painted.png"/>
+<title>Meadow Bound · Crescent Cove</title>
+<meta name="description" content="Meadow Bound is a cozy farming MMO from Crescent Cove: farm, take villager quests, build a homestead. Version 0.14.0 is live, played through the Cove Hub."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   Crescent Cove — studio site
-   Visual language: Atlas
-   deep navy bands · ivory light base · one gold accent
-   ============================================================ */
-
-:root {
-  --bg: #f8f0dd;
-  --bg-alt: #f2e8cf;
-  --bg-deep: #0f2167;
-  --ink: #0f2167;
-  --muted: #4b5578;
-  --faint: #646c8c;
-  --gold: #bb7a2a;
-  --gold-deep: #96590f;
-  --gold-soft: #ffcf7d;
-  --line: #ddd0ae;
-  --nav-line: #2a3c85;
-  --card-bg: #fffdf6;
-  --moon: #f8f0dd;
-  --radius: 12px;
-  --max: 1080px;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Headline serif accents, kept light — one family for the poetic bits */
-.serif { font-family: "Shippori Mincho", Georgia, "Times New Roman", serif; }
-
-a { color: inherit; }
-
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-/* ---------- skip link ---------- */
-.skip-link {
-  position: absolute; left: -9999px; top: 0;
-  background: var(--gold); color: #191104;
-  padding: 10px 16px; border-radius: 0 0 8px 0; font-weight: 700; z-index: 100;
-}
-.skip-link:focus { left: 0; }
-
-/* ---------- crescent moon (pure CSS) ---------- */
-.moon {
-  display: inline-block;
-  width: 22px; height: 22px; border-radius: 50%;
-  box-shadow: 5px 3px 0 0 var(--moon);
-  margin-right: 10px; vertical-align: -3px;
-}
-.bigmoon {
-  width: 74px; height: 74px; border-radius: 50%;
-  box-shadow: 16px 10px 0 0 var(--moon);
-  margin: 0 auto 24px;
-}
-
-/* ---------- nav ---------- */
-.nav {
-  border-bottom: 1px solid var(--nav-line);
-  background: rgba(15, 33, 103, .92);
-  color: var(--moon);
-  backdrop-filter: blur(8px);
-  position: sticky; top: 0; z-index: 50;
-}
-.nav .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-top: 16px; padding-bottom: 16px;
-}
-.logo-img { width: 36px; height: 36px; border-radius: 9px; display: inline-block; vertical-align: middle; }
-.logo {
-  font-weight: 800; letter-spacing: .06em; text-decoration: none; font-size: 17px;
-}
-.nav-links { display: flex; gap: 26px; list-style: none; }
-.nav-links a {
-  color: #c8cfe6; text-decoration: none; font-size: 14px; transition: color .18s;
-}
-.nav-links a:hover { color: var(--gold-soft); }
-.nav-toggle {
-  display: none; background: none; border: 1px solid var(--nav-line);
-  border-radius: 8px; color: var(--moon); padding: 8px 12px;
-  font-size: 16px; cursor: pointer;
-}
-@media (max-width: 700px) {
-  .nav-toggle { display: block; }
-  .nav-links {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; gap: 0;
-    background: var(--bg-deep); border-bottom: 1px solid var(--nav-line);
-  }
-  .nav-links.open { display: flex; }
-  .nav-links a { display: block; padding: 14px 24px; border-top: 1px solid var(--nav-line); }
-  .nav { position: relative; }
-  .nav.sticky-mobile { position: sticky; }
-}
-
-/* ---------- hero ---------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 88px 24px 120px;
-  background: radial-gradient(ellipse 70% 60% at 50% 0%, #2a3c85 0%, var(--bg-deep) 70%);
-  color: var(--moon);
-}
-.hero > *:not(.hero-waves) { position: relative; z-index: 1; }
-.hero-waves {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  width: 100%; height: 190px; z-index: 0; pointer-events: none;
-}
-.hero h1 {
-  font-size: clamp(34px, 5.4vw, 58px);
-  font-weight: 800; letter-spacing: -.02em; line-height: 1.08;
-}
-.hero h1 em { font-style: normal; color: var(--gold-soft); }
-.hero p.lede { color: #c8cfe6; max-width: 580px; margin: 16px auto 0; font-size: 17px; }
-.hero .cta-row { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-.btn {
-  display: inline-block; padding: 12px 24px; border-radius: 999px;
-  font-size: 15px; font-weight: 700; text-decoration: none;
-  background: linear-gradient(100deg, var(--gold), var(--gold-deep));
-  color: #191104; transition: transform .15s, filter .15s;
-}
-.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-.btn.ghost {
-  background: transparent; border: 1px solid #8fa0d8; color: var(--moon);
-}
-.btn.ghost:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
-
-/* ---------- sections ---------- */
-.section { padding: 60px 0; }
-.section.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.section h2 { font-size: 26px; text-align: center; margin-bottom: 6px; letter-spacing: -.01em; }
-.section .desc { color: var(--muted); font-size: 15px; text-align: center; max-width: 580px; margin: 0 auto 8px; }
-
-/* ---------- cards ---------- */
-.cards {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px;
-}
-@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
-.card {
-  background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 24px;
-  box-shadow: 0 1px 3px rgba(15, 33, 103, .08);
-  display: flex; flex-direction: column;
-  transition: transform .18s, border-color .18s;
-}
-.card:hover { transform: translateY(-3px); border-color: var(--gold); }
-.card .k {
-  font-size: 11px; color: var(--gold); text-transform: uppercase;
-  letter-spacing: .14em; font-weight: 700;
-}
-.card h3 { font-size: 18px; margin: 10px 0 8px; }
-.card p { font-size: 14px; color: var(--muted); flex: 1; }
-.card .ico { font-size: 28px; line-height: 1; }
-.card .card-link {
-  margin-top: 16px; color: var(--gold); text-decoration: none;
-  font-size: 14px; font-weight: 700;
-}
-.card .card-link:hover { text-decoration: underline; }
-.card .note {
-  margin-top: 12px; font-size: 13px; color: var(--faint); font-style: italic;
-}
-.card.feature { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(187, 122, 42, .15); }
-
-/* ---------- crew ---------- */
-.crew {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 30px;
-}
-@media (max-width: 760px) { .crew { grid-template-columns: repeat(2, 1fr); } }
-.mate {
-  background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 22px 16px; text-align: center;
-  backdrop-filter: blur(4px);
-}
-.mate .av {
-  width: 54px; height: 54px; border-radius: 50%;
-  margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 21px; color: #0f2167;
-}
-.av-f { background: linear-gradient(135deg, #ff9a3c, #ff5f1a); }
-.av-l { background: linear-gradient(135deg, #c9b8ff, #7c5cff); }
-.av-a { background: linear-gradient(135deg, #7fd4ff, #2e9bff); }
-.av-s { background: linear-gradient(135deg, #9fe8c9, #2ebf7a); }
-.mate h3 { font-size: 16px; }
-.mate p { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-
-/* ---------- devlog ---------- */
-.devlog-list { margin-top: 30px; display: grid; gap: 14px; } .devlog-group { margin-top: 30px; } .devlog-group-heading { font-size: 20px; margin: 0 0 4px; } .devlog-group .devlog-list { margin-top: 14px; } .mate .card-link { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 700; } .mate .card-link:hover { text-decoration: underline; } .mate-links { margin-top: 10px; font-size: 13px; }
-.entry {
-  background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 20px 22px;
-  display: flex; gap: 18px; align-items: flex-start;
-}
-.entry .moon-dot {
-  flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%;
-  box-shadow: 3px 2px 0 0 var(--gold); margin-top: 7px;
-}
-.entry h3 { font-size: 16px; margin-bottom: 4px; }
-.entry p { font-size: 14px; color: var(--muted); }
-.entry .tag {
-  display: inline-block; font-size: 11px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: var(--gold); border: 1px solid var(--gold);
-  padding: 3px 10px; border-radius: 999px; margin-top: 10px;
-}
-.honest-note {
-  margin-top: 22px; text-align: center; color: var(--faint);
-  font-size: 14px; font-style: italic;
-}
-
-/* ---------- product page extras ---------- */
-.product-hero { padding: 76px 24px 56px; }
-.feature-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px;
-}
-@media (max-width: 760px) { .feature-grid { grid-template-columns: 1fr; } }
-.feature {
-  background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 22px; backdrop-filter: blur(4px);
-}
-.feature h3 { font-size: 16px; margin-bottom: 6px; }
-.feature h3 .ico { margin-right: 8px; }
-.feature p { font-size: 14px; color: var(--muted); }
-
-.download-box {
-  margin-top: 34px; text-align: center;
-  background: var(--card-bg); border: 1px dashed var(--gold);
-  border-radius: var(--radius); padding: 34px 24px;
-}
-.download-box h3 { font-size: 20px; margin-bottom: 8px; }
-.download-box p { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0 auto; }
-.download-box .cta-row { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.patreon-note { margin-top: 14px; font-size: 13px; color: var(--faint); font-style: italic; }
-
-.back-link {
-  display: inline-block; margin-bottom: 8px; color: var(--muted);
-  text-decoration: none; font-size: 14px;
-}
-.back-link:hover { color: var(--gold); }
-
-.satellites { margin-top: 22px; }
-.satellites summary {
-  cursor: pointer; color: var(--gold); font-weight: 700; font-size: 15px;
-  list-style: none;
-}
-.satellites summary::-webkit-details-marker { display: none; }
-.satellites summary::before { content: "▸ "; }
-.satellites[open] summary::before { content: "▾ "; }
-.satellites ol { margin: 14px 0 0 22px; color: var(--muted); font-size: 14px; }
-.satellites li { margin-bottom: 6px; }
-.satellites li b { color: var(--ink); font-weight: 600; }
-
-/* ---------- footer ---------- */
-footer {
-  background: var(--bg-deep);
-  border-top: 1px solid var(--nav-line); color: #9aa6cf; font-size: 13px;
-}
-footer .wrap {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding-top: 26px; padding-bottom: 26px; flex-wrap: wrap;
-}
-footer a { color: #c8cfe6; text-decoration: none; }
-footer a:hover { color: var(--gold-soft); }
-
-/* ---------- reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .card:hover, .btn:hover { transform: none; }
-}
-
-
-
-
-
-/* ---------- screenshots ---------- */
-.shot-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px;
-}
-
-.shot-grid .shot:first-child { grid-column: 1 / -1; }
-
-.shot {
-  margin: 0; background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden;
-}
-
-.shot img { display: block; width: 100%; height: auto; }
-
-.shot figcaption { padding: 12px 16px; font-size: 14px; color: var(--muted); }
-
-.shot figcaption b { color: var(--ink); }
- .shot-grid { grid-template-columns: 1fr; }
-/* ---------- projects build additions ---------- */
-.chip {
-  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold);
-  padding: 3px 10px; border-radius: 999px; margin-top: 12px; align-self: flex-start;
-}
-.eta {
-  margin: 18px auto 0; max-width: 580px; padding: 10px 16px;
-  border: 1px dashed var(--gold-deep); border-radius: 8px;
-  color: var(--gold); font-size: 14px; background: rgba(187, 122, 42, .10);
-}
-.filter-bar { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin-top: 26px; }
-.filter-group { display: flex; gap: 8px; align-items: center; }
-.filter-group .flabel { font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
-.filter-btn {
-  background: transparent; color: var(--muted); border: 1px solid var(--line);
-  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-  font-family: inherit;
-}
-.filter-btn:hover { color: var(--gold); border-color: var(--gold); }
-.filter-btn.active { color: #191104; background: var(--gold); border-color: var(--gold); }
-.card img.card-img { width: calc(100% + 48px); margin: -24px -24px 16px; border-radius: 12px 12px 0 0; display: block; aspect-ratio: 16/9; object-fit: cover; }
-.card .card-ph {
-  width: calc(100% + 48px); margin: -24px -24px 16px; border-radius: 12px 12px 0 0;
-  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
-  background: var(--bg-deep); color: var(--faint); font-size: 13px; font-style: italic;
-  border-bottom: 1px solid var(--line); text-align: center; padding: 0 20px;
-}
-.shot { position: relative; }
-.badge {
-  position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 800;
-  letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; z-index: 2;
-}
-.badge-wip { background: #2a1f05; color: var(--gold); border: 1px solid var(--gold-deep); }
-.badge-live { background: #0d2b16; color: #8be09a; border: 1px solid #2f7a44; }
-.ph {
-  border: 1px dashed var(--gold); border-radius: var(--radius); background: var(--bg-deep);
-  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
-  color: var(--faint); font-style: italic; font-size: 14px; text-align: center; padding: 20px;
-}
-.hero-media { max-width: 860px; margin: 34px auto 0; }
-.hero-media video, .hero-media img {
-  width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line);
-}
-.hero-media .cap { color: var(--faint); font-size: 13px; margin-top: 10px; text-align: center; }
-.entry img.thumb { width: 150px; border-radius: 8px; border: 1px solid var(--line); flex: 0 0 auto; }
-.blurb { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 16px; }
-.blurb p + p { margin-top: 14px; }
-</style>
-<link rel="icon" type="image/png" href="assets/crescent-cove-logo.png">
-<style>
-/* ===== Atlas mockup chrome: header + footer ===== */
-header.site, footer.site{--ivory:#F8F0DD;--gold:#BB7A2A;--gold-soft:#D9A45B;--navy:#0F2167;--navy-deep:#0A173F;--line-on-navy:rgba(248,240,221,.18);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-header.site .wrap, footer.site .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header.site{background:var(--navy);color:var(--ivory);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line-on-navy)}
-header.site .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
-header.site .brand, footer.site .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ivory)}
-header.site .brand img.brand-logo, footer.site .brand img.brand-logo{flex:none;display:block;border-radius:10px}
-header.site .brand-name, footer.site .brand-name{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.65rem;font-weight:700;line-height:1;letter-spacing:.01em}
-header.site .brand-sub, footer.site .brand-sub{display:block;font-family:"Manrope",sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:4px}
-header.site nav.main{display:flex;align-items:center;gap:6px}
-header.site nav.main a{color:var(--ivory);text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 14px;border-radius:8px}
-header.site nav.main a:hover{background:rgba(248,240,221,.08)}
-header.site nav.main a.active{color:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
-header.site nav.main a.nav-cta{border:1.5px solid var(--gold);color:var(--gold-soft);font-weight:800;margin-left:8px}
-header.site nav.main a.nav-cta:hover{background:var(--gold);color:var(--navy-deep)}
-header.site .nav-toggle{display:none;background:none;border:1.5px solid var(--line-on-navy);border-radius:8px;color:var(--ivory);padding:9px 12px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700}
-footer.site{background:var(--navy-deep);color:var(--ivory)}
-footer.site .footer-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;align-items:start;padding-top:56px;padding-bottom:44px}
-footer.site .footer-brand p{color:rgba(248,240,221,.68);font-size:.95rem;margin:14px 0 0;max-width:22rem;line-height:1.6}
-footer.site h4{font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin:6px 0 16px}
-footer.site .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-footer.site .footer-links a{color:var(--ivory);text-decoration:none;font-weight:600;font-size:.96rem}
-footer.site .footer-links a:hover{color:var(--gold-soft)}
-footer.site .discord-btn{display:inline-flex;align-items:center;gap:10px;margin-top:4px;background:var(--gold);color:var(--navy-deep);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;font-size:.95rem}
-footer.site .discord-btn:hover{background:var(--gold-soft)}
-footer.site .discord-note{font-size:.85rem;color:rgba(248,240,221,.6);margin-top:12px}
-footer.site .footer-bottom{border-top:1px solid var(--line-on-navy);padding-top:20px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.85rem;color:rgba(248,240,221,.55)}
-@media (max-width:960px){footer.site .footer-in{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){
-  header.site .nav-toggle{display:block}
-  header.site nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px 16px 18px;border-bottom:2px solid var(--gold);gap:2px}
-  header.site nav.main.open{display:flex}
-  header.site nav.main a{padding:12px 10px}
-  header.site nav.main a.nav-cta{margin:8px 0 0;text-align:center}
-  header.site{position:relative}
-  footer.site .footer-in{grid-template-columns:1fr;gap:32px}
-}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;background:#171009}
+  a{color:inherit}
+  img,svg,video{max-width:100%;height:auto}
+  button,[role="button"]{min-height:36px}
+  .site{max-width:1680px;margin:0 auto}
+  .site a.tile-link{text-decoration:none;display:block}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
+  .site{--s-bg:#171009;--s-surface:#241a0f;--s-surface2:#2f2213;--s-ink:#fff7e8;--s-muted:#cbb99a;--s-accent:#ff7a1f;--s-accent2:#ffc24d;--s-line:#3d2c17;--s-radius:16px;--s-navbg:rgba(20,13,6,.92);font-family:"Public Sans",sans-serif;background:var(--s-bg);color:var(--s-ink);overflow:hidden}
+  .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 12px 0;padding:10px 12px 10px 16px;border-radius:14px;background:var(--s-navbg);color:#fff7e8;position:relative;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;white-space:nowrap;text-decoration:none}
+  .brand-mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:none;overflow:hidden}
+  .brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 9px;border-radius:8px;color:rgba(255,255,255,.82)}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .nav-right{display:flex;align-items:center;gap:4px;flex:none}
+  .nav-util{text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 9px;color:rgba(255,255,255,.82);white-space:nowrap}
+  .nav-cta{background:#0b0d12;color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:10px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;text-decoration:none}
+  @media(max-width:760px){.nav-links{display:none}.nav-util.hideS{display:none}}
+  .btn{padding:13px 20px;border-radius:999px;font-weight:800;font-size:14.5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.primary{background:var(--s-accent);border-color:transparent;color:#fff}
+  .btn.big{font-size:15.5px;padding:14px 26px}
+  .btn.section-btn{border-color:var(--s-line);background:var(--s-surface);color:var(--s-ink)}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .section{padding:26px 22px;border-top:1px solid var(--s-line)}
+  .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+  .section-head h3{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;line-height:1;margin:6px 0 6px;letter-spacing:-.02em}
+  .section-head p{color:var(--s-muted);margin:0;max-width:560px;font-size:14.5px}
+  .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--s-accent)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.split{grid-template-columns:1fr}}
+  .panel{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:18px}
+  .panel h4{margin:0 0 8px;font-size:17px}
+  .panel p{color:var(--s-muted);font-size:14px;margin:0;line-height:1.6}
+  .panel ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px}
+  .panel li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--s-accent);margin-right:9px;vertical-align:2px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .prod{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:16px}
+  .prod h4{margin:0 0 6px}.prod p{margin:0;color:var(--s-muted);font-size:13.5px;line-height:1.6}
+  .prod footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
+  .pill{font-size:11px;padding:5px 8px;border-radius:999px;background:var(--s-surface2);border:1px solid var(--s-line)}
+  .caption{color:var(--s-muted);font-size:13px;text-align:center;margin:10px 0 0}
+  .shot{width:100%;height:auto;border-radius:10px;display:block}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+  .tile-art{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+  .tile-badge{position:absolute;top:10px;left:10px;background:#0b0d12;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.35);z-index:2}
+  .tile-art .art-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.55);position:relative}
+  .tile-art .art-sub{font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.85;text-transform:uppercase;margin-top:4px;position:relative}
+  .tile-art img.art-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tile-art .art-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.6))}
+  .tile h4{margin:10px 0 2px;font-size:15.5px}
+  .tile .genre{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--s-muted);text-transform:uppercase}
+  .tile .plats{display:block;font-size:12px;color:var(--s-muted);margin-top:5px}
+  .art-meadow{background:linear-gradient(180deg,#7fb069 0%,#3d6b35 58%,#1d3320 100%)}
+  .art-quest{background:linear-gradient(180deg,#8a5a2b 0%,#5c3410 55%,#241203 100%)}
+  .art-hub{background:linear-gradient(180deg,#14666b 0%,#0d2b3a 55%,#04121a 100%)}
+  .art-forge{background:linear-gradient(180deg,#5b6472 0%,#2c313a 55%,#101216 100%)}
+  .art-room{background:linear-gradient(180deg,#3d3a55 0%,#1d1a30 55%,#0a0916 100%)}
+  .art-glis{background:linear-gradient(180deg,#2a7f7b 0%,#14524f 55%,#082625 100%)}
+  .art-shop{background:linear-gradient(180deg,#c98a2d 0%,#8a5a14 55%,#3d2703 100%)}
+  .art-ledger{background:linear-gradient(180deg,#4a5a7a 0%,#26334d 55%,#0d1420 100%)}
+  .art-echoes{background:linear-gradient(180deg,#5a4a7a 0%,#2e2450 55%,#120d24 100%)}
+  .art-btba{background:linear-gradient(180deg,#7a4a4a 0%,#4d2626 55%,#200d0d 100%)}
+  .art-march{background:linear-gradient(180deg,#6b6f5a 0%,#3a3d2c 55%,#16170e 100%)}
+  .download-band{margin:0 12px 12px;border-radius:var(--s-radius);background:linear-gradient(115deg,#131a26 0%,#1d2c3f 55%,#2b1a0a 130%);color:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;overflow:hidden}
+  @media(max-width:700px){.download-band{grid-template-columns:1fr}}
+  .download-band .dl-brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px;display:flex;gap:8px;align-items:center}
+  .download-band h3{margin:10px 0 8px;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1}
+  .download-band p{margin:0;color:rgba(255,255,255,.8);font-size:14.5px;max-width:440px;line-height:1.6}
+  .dl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .hub-ui{background:#0b0d12;color:#eef0ff;border-radius:12px;padding:14px}
+  .hub-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9;margin-bottom:12px}
+  .hub-games{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hub-game{background:#ffffff14;border:1px solid #ffffff22;border-radius:10px;padding:12px}
+  .hub-game b{font-size:13px;display:block}.hub-game span{font-size:11.5px;opacity:.75}
+  .hub-game button{margin-top:8px;background:white;color:#111;border:0;border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer}
+  .site-footer{border-top:1px solid var(--s-line);padding:20px 22px 22px;color:var(--s-muted);font-size:13px}
+  .foot-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--s-line);margin-bottom:14px}
+  .foot-links nav{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;font-weight:700;color:var(--s-ink);font-size:13.5px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  /* ---- project page hero ---- */
+  .page-hero{position:relative;margin:12px;border-radius:var(--s-radius);overflow:hidden;min-height:480px;display:flex;align-items:flex-end;color:#fff;background:#101820}
+  .page-hero .ph-bg{position:absolute;inset:0}
+  .page-hero .ph-content{position:relative;z-index:2;padding:42px 52px;max-width:680px}
+  .page-hero .back-link{color:rgba(255,255,255,.75);text-decoration:none;font-weight:700;font-size:13.5px;display:inline-block;margin-bottom:18px}
+  .page-hero .back-link:hover{color:#fff}
+  .ph-badge{display:inline-block;background:var(--s-accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 11px;border-radius:6px;text-transform:uppercase}
+  .ph-badge.alt{background:#0b0d12;border:1px solid rgba(255,255,255,.35)}
+  .page-hero h1{font-family:"Newsreader",serif;font-weight:600;font-size:clamp(38px,5.4vw,62px);line-height:.98;letter-spacing:-.02em;margin:16px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .page-hero h1 span{color:var(--s-accent2)}
+  .page-hero p{color:rgba(255,255,255,.9);font-size:16px;max-width:520px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5);line-height:1.55}
+  .page-hero .ph-mark{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:1;max-height:78%;max-width:38%;object-fit:contain}
+  @media(max-width:760px){.page-hero{min-height:420px}.page-hero .ph-content{padding:32px 22px}.page-hero .ph-mark{display:none}}
+  .media-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .media-strip figure{margin:0}
+  .media-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+  .media-strip figcaption{color:var(--s-muted);font-size:12.5px;margin-top:6px}
+  /* ---- legacy content, re-wrapped ---- */
+  .legacy{padding-bottom:10px}
+  .legacy .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  .legacy .hero{padding:48px 22px 6px;position:relative}
+  .legacy h1{font-family:"Newsreader",serif;font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.01em;margin:12px 0 14px}
+  .legacy h1 em{color:var(--s-accent2)}
+  .legacy h2{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;margin:28px 0 10px;letter-spacing:-.01em}
+  .legacy h3{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;margin:20px 0 8px}
+  .legacy p{line-height:1.68}
+  .legacy .lede{font-size:16.5px;max-width:660px;line-height:1.6}
+  .legacy .desc{color:var(--s-muted)}
+  .legacy .section{border-top:0;padding:16px 0}
+  .legacy .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;color:var(--s-accent)}
+  .legacy .back-link{color:var(--s-muted);text-decoration:none;font-weight:700;font-size:13.5px}
+  .legacy .back-link:hover{color:var(--s-ink)}
+  .legacy .bigmoon{width:64px;height:64px;border-radius:50%;background:#fff6d8;box-shadow:-17px 5px 0 0 var(--s-bg);opacity:.95;margin-bottom:10px}
+  .legacy .eta{color:var(--s-accent2);font-weight:700}
+  .legacy a{color:var(--s-accent2)}
+  .legacy .btn{color:#fff}
+  .legacy .btn.section-btn,.legacy .btn.ghost{color:var(--s-ink)}
+  .legacy .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .legacy .shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .legacy figure.shot{position:relative;margin:0}
+  .legacy figure.shot img{width:100%;border-radius:12px;display:block}
+  .legacy figcaption,.legacy .cap{color:var(--s-muted);font-size:12.5px;margin-top:6px;line-height:1.5}
+  .legacy .badge{position:absolute;top:10px;left:10px;background:#0b0d12;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.35);z-index:2}
+  .legacy .hero-media{margin-top:20px;max-width:760px}
+  .legacy .hero-media video{width:100%;border-radius:12px;display:block}
+  .legacy .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .legacy .feature{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:16px}
+  .legacy .feature h3{margin-top:0}
+  .legacy .feature p{color:var(--s-muted);font-size:14px}
+  .legacy .honest-note,.legacy .patreon-note{background:var(--s-surface2);border:1px solid var(--s-line);border-radius:12px;padding:14px 16px;color:var(--s-muted);line-height:1.6}
+  .legacy .download-box{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:18px}
+  .legacy .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .legacy .mate{background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:16px}
+  .legacy .mate h3{margin:10px 0 4px}
+  .legacy .mate p{color:var(--s-muted);font-size:13.5px;margin:4px 0}
+  .legacy .mate .mate-bio{color:var(--s-ink);font-size:13.5px}
+  .legacy .av{width:52px;height:52px;border-radius:50%;background:var(--s-accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;font-family:"Bricolage Grotesque",sans-serif}
+  .legacy .av-l{background:#14666b}.legacy .av-a{background:var(--s-accent2);color:#241a0f}.legacy .av-s{background:#5b6472}
+  .legacy .post-body{max-width:740px}
+  .legacy .post-body p{line-height:1.78}
+  .legacy .entry{border-top:1px solid var(--s-line);padding:14px 0}
+  .legacy .thumb img{border-radius:12px}
+  .legacy .card{max-width:560px;margin:36px auto;background:var(--s-surface);border:1px solid var(--s-line);border-radius:var(--s-radius);padding:28px}
+  .legacy .card h1{font-size:36px}
+  .legacy label{display:block;font-weight:700;margin:16px 0 6px;font-size:14px}
+  .legacy input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--s-line);background:var(--s-surface2);color:var(--s-ink);font-size:15px;font-family:inherit}
+  .legacy .hint{color:var(--s-muted);font-size:12.5px;margin-top:5px}
+  .legacy button.primary{width:100%;margin-top:20px;background:var(--s-accent);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:15px;cursor:pointer}
+  .legacy .error{color:#ff9c9c;margin-top:12px;font-size:14px}
+  .legacy .fineprint{color:var(--s-muted);font-size:13px;margin-top:18px;line-height:1.6}
+  .legacy .handle{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;color:var(--s-accent2)}
+  .legacy .satellites{display:flex;gap:8px;flex-wrap:wrap}
+  .legacy .moon-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--s-accent2)}
+  .legacy ul,.legacy ol{line-height:1.7}
+  .legacy img{border-radius:8px}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="Crescent Cove — home">
-      <img class="brand-logo" src="assets/crescent-cove-logo.png" alt="" width="40" height="40">
-      <span>
-        <span class="brand-name">Crescent Cove</span>
-        <span class="brand-sub">Indie Game Studio</span>
-      </span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
-    <nav class="main" id="mainNav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="projects.html" class="active">Projects</a>
-      <a href="about.html">About</a>
-      <a href="devlog-meadowbound-v070.html">Devlog</a>
-      <a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener" class="nav-cta">Patreon</a>
-    </nav>
+<div class="site" data-theme="guild">
+<nav class="site-nav">
+  <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/crescent-cove-logo-painted.png" alt="Crescent Cove logo"></span> Crescent Cove</a>
+  <div class="nav-links"><a href="meadow-bound.html">Meadow Bound</a><a href="questboard.html">Questboard</a><a href="hub.html">Hub</a><a href="forge-bound.html">Forge Bound</a><a href="room-303.html">Room 303</a><a href="goods.html">Shop</a></div>
+  <div class="nav-right"><a class="nav-util hideS" href="about.html">About</a><a class="nav-util hideS" href="register.html">Account</a><a class="nav-cta" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Download Hub</a></div>
+</nav>
+<div class="page-hero">
+  <div class="ph-bg" style="background:linear-gradient(100deg,rgba(8,14,10,.88) 30%,rgba(8,14,10,.45) 65%,rgba(8,14,10,.18)),url('images/02-hamlet.png') center/cover no-repeat,linear-gradient(160deg,#274d2d 0%,#5d8a3c 45%,#e9b44c 130%)"></div>
+  
+  <div class="ph-content">
+    <a class="back-link" href="projects.html">&larr; All projects</a><br>
+    <span class="ph-badge">0.14.0 · Live</span>
+    <h1>Meadow <span>Bound</span></h1>
+    <p>A cozy farming MMO. Farm, take villager quests, build a homestead, and wander, simple and cozy by design, at your own pace.</p>
+    <div class="hero-actions"><a class="btn primary" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Play through the Hub</a><a class="btn" href="register.html">Create your account</a></div>
   </div>
-</header>
-
-<main id="main">
-
-  <header class="hero product-hero">
-    <div class="wrap">
-      <a class="back-link" href="projects.html">&larr; Back to all projects</a>
-      <div class="bigmoon" aria-hidden="true" style="width:60px;height:60px"></div>
-      <p class="kicker" style="color:var(--gold);letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin-bottom:10px">Game &middot; In private testing</p>
-      <h1>Meadow <em>Bound</em></h1>
-      <p class="lede">A cozy little MMO where somebody steals your chicken, and that becomes your whole personality.</p>
-      <p class="eta">Early access: [ETA to be set by Forge]</p>
-      
-            <div class="hero-media">
-        <span class="badge badge-wip" style="position:static;display:inline-block;margin-bottom:10px">WIP</span>
-        <video src="assets/meadow/login-screen.mp4" autoplay muted loop playsinline></video>
-        <p class="cap">The animated login screen, captured from our private test build.</p>
-      </div>
-    </div>
-  </header>
-
-  <section class="section" aria-labelledby="about-heading">
-    <div class="wrap">
-      <h2 id="about-heading">About</h2>
-      <div class="blurb">
-      <p>Meadow Bound is our small 3D MMO about farm life, found family, and extremely personal poultry crime. Raise your homestead, run dungeons with friends, and follow a story that starts with a stolen hen and an heirloom hoe. Built in the open by Forge and Luna at Crescent Cove, playtested by our small circle of testers, and aimed at a vertical slice on November 13, 2026.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" aria-labelledby="gallery-heading">
-    <div class="wrap">
-      <h2 id="gallery-heading">Gallery</h2>
-      <p class="desc">Every shot is labeled: LIVE means the shipped, real product; WIP means in development.</p>
-      <div class="shot-grid">
-        <figure class="shot">
-          <span class="badge badge-wip">WIP</span>
-          <img src="assets/meadow/hen-hoe.png" alt="Meadow Bound: the hen at home with the heirloom hoe restored" loading="lazy">
-          <figcaption>The hen, home safe. The hoe, back in hand.</figcaption>
-        </figure>
-        <figure class="shot">
-          <span class="badge badge-wip">WIP</span>
-          <img src="assets/meadow/bandit-leader.png" alt="Meadow Bound boss fight against the Bandit Leader with a combo lit" loading="lazy">
-          <figcaption>Boss fight: the Bandit Leader, combo lit.</figcaption>
-        </figure>
-        <figure class="shot">
-          <span class="badge badge-wip">WIP</span>
-          <img src="assets/meadow/homestead.png" alt="Meadow Bound homestead with twelve farm plots" loading="lazy">
-          <figcaption>Your homestead: twelve plots and big plans.</figcaption>
-        </figure>
-        <figure class="shot">
-          <span class="badge badge-wip">WIP</span>
-          <img src="assets/meadow/caged-hen.png" alt="Meadow Bound: the caged hen at the crime scene" loading="lazy">
-          <figcaption>The crime scene.</figcaption>
-        </figure>
-        <figure class="shot">
-          <span class="badge badge-wip">WIP</span>
-          <img src="assets/meadow/hud.png" alt="Meadow Bound gameplay HUD used by testers" loading="lazy">
-          <figcaption>The HUD our testers play with.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="devlogs-heading">
-    <div class="wrap">
-      <h2 id="devlogs-heading">Dev Logs</h2>
-      <p class="desc">This page is the project's dev-log home, newest first.</p>
-      <div class="devlog-list">
-        <article class="entry">
-          <span class="moon-dot" aria-hidden="true"></span>
-          <img class="thumb" src="assets/meadow/hen-hoe.png" alt="" loading="lazy">
-          <div>
-            <h3>Devlog: v0.7.0, Somebody Stole Your Chicken</h3>
-            <p>Act 1 is in, plus the combat rework: hotbar abilities, auto-attack, and cast bars, all in the build our testers are playing now. <a class="card-link" href="https://www.patreon.com/TheCrescentCove/posts/devlog-v0-7-0-173519046" rel="noopener">Read the Patreon original</a></p>
-            <span class="tag">Oct 27, 2026 &middot; Meadow Bound</span>
-          </div>
-        </article>
-      </div>
-      <div class="download-box">
-        <h3>Get Meadow Bound through the Hub</h3>
-        <p>Meadow Bound now installs through the Crescent Cove Hub, our one launcher for every Cove game. Create your Cove account, download the Hub, sign in, and install Meadow Bound from your library. The Hub keeps the game up to date, and your Cove account is your sign-in.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Download the Hub for Windows</a>
-          <a class="btn ghost" href="register.html">Create your Cove account</a>
-        </div>
-      </div>
-      <p class="honest-note">Meadow Bound is in private testing with our invited testers. There is no direct download anymore; the Hub is the way in, and the dev logs here are how everyone else follows along.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site">
-  <div class="wrap footer-in">
-    <div class="footer-brand">
-      <a class="brand" href="index.html" aria-label="Crescent Cove — home">
-        <img class="brand-logo" src="assets/crescent-cove-logo.png" alt="" width="36" height="36">
-        <span>
-          <span class="brand-name">Crescent Cove</span>
-          <span class="brand-sub">Indie Game Studio</span>
-        </span>
-      </a>
-      <p>A small indie game studio making heartfelt games and handy tools, one moonlit build at a time.</p>
-    </div>
-    <div>
-      <h4>Explore</h4>
-      <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="devlog-meadowbound-v070.html">Devlog</a></li>
-        <li><a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Patreon</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Community</h4>
-      <a class="discord-btn" href="https://discord.gg/GeEUK3FACP" target="_blank" rel="noopener">
-        <svg width="20" height="15" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M20.32 1.9A19.8 19.8 0 0 0 15.37.03a.22.22 0 0 0-.23.13 13.6 13.6 0 0 1-1.87 2.87 15.9 15.9 0 0 0-2.54 0A13.6 13.6 0 0 1 8.86.16.22.22 0 0 0 8.63.03 19.7 19.7 0 0 0 3.68 1.9a.24.24 0 0 0-.11.09C.45 6.67-.27 11.28.1 15.83a.24.24 0 0 0 .09.16 20 20 0 0 0 6.03 3.04.24.24 0 0 0 .25-.1c.46-.63.87-1.3 1.22-2a.24.24 0 0 0-.13-.33 12 12 0 0 1-1.87-.9.24.24 0 0 1-.03-.39c.13-.1.25-.2.37-.29a.24.24 0 0 1 .25-.03c3.93 1.8 8.18 1.8 12.05 0a.24.24 0 0 1 .25.03c.12.1.24.2.37.3a.24.24 0 0 1-.03.38c-.6.35-1.22.64-1.87.9a.24.24 0 0 0-.13.33c.36.7.77 1.37 1.22 2a.24.24 0 0 0 .25.1 20 20 0 0 0 6.03-3.05.24.24 0 0 0 .09-.16c.45-5.22-.64-9.8-3.47-13.77a.2.2 0 0 0-.1-.09ZM8.02 12.33c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.17 1.1 2.15 2.42c0 1.34-.95 2.42-2.15 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.17 1.1 2.15 2.42c0 1.34-.95 2.42-2.15 2.42Z"/></svg>
-        Join the Discord
-      </a>
-      <p class="discord-note">discord.gg/GeEUK3FACP — say hello, follow the builds, and help test what's next.</p>
-      <ul class="footer-links" style="margin-top:18px">
-        <li><a href="https://www.instagram.com/crescentcovestudio" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.threads.com/@crescentcovestudio" target="_blank" rel="noopener">Threads</a></li>
-        <li><a href="https://www.youtube.com/@crescentcovestudio" target="_blank" rel="noopener">YouTube</a></li>
-      </ul>
-    </div>
+</div>
+<section class="section" style="border-top:0">
+  <div class="section-head"><div><div class="tag">Overview</div><h3>A small world, grown with care</h3><p>Meadow Bound is our small 3D MMO about farm life and found family. Raise your homestead, help the villagers, run simple dungeons with friends, and follow a story that starts close to home. It is built in the open by Forge and Luna at Crescent Cove.</p></div><span class="pill">Cozy MMO · Unity</span></div>
+  <div class="grid3">
+    <div class="prod"><h4>Farm &amp; Homestead</h4><p>Gathering happens out in the wilderness, never in town. Better tools and farm machines come as you progress.</p><footer><span>Core loop</span><span class="pill">Live</span></footer></div>
+    <div class="prod"><h4>Gear, simplified</h4><p>Seven gear slots and proper bags. The simpler gear setup arrived in 0.14.0, along with the fix for the create-a-character hang.</p><footer><span>0.14.0</span><span class="pill">Live</span></footer></div>
+    <div class="prod"><h4>Basic combat, done well</h4><p>Simple fights and crafting, kept familiar. New spawn zones and a fuller world arrived in 0.14.0.</p><footer><span>Windows</span><span class="pill">Via Hub only</span></footer></div>
   </div>
-  <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Crescent Cove. All rights reserved.</span>
-    <span>Set sail · forge on</span>
+</section>
+<section class="section">
+  <div class="section-head"><div><div class="tag">From the world</div><h3>Screenshots</h3><p>Real captures from the live game.</p></div></div>
+  <div class="media-strip">
+    <figure><img src="assets/meadow/homestead.png" alt="A Meadow Bound character at their homestead"><figcaption>Your homestead, the heart of the farm.</figcaption></figure>
+    <figure><img src="images/meadow-bound-two-players-chat-gathering-2026-10-23.png" alt="Two Meadow Bound players chatting while gathering in the wilds"><figcaption>Two players chatting while gathering in the wilds.</figcaption></figure>
+    <figure><img src="images/05-gathering-daisy.png" alt="Gathering flowers out in the Meadow Bound wilderness"><figcaption>Gathering in the wilderness, where the good stuff grows.</figcaption></figure>
+    <figure><img src="images/08-moss-golem-telegraph.png" alt="A moss golem fight in Meadow Bound"><figcaption>The moss golem, basic combat with clear telegraphs.</figcaption></figure>
   </div>
+</section>
+<div class="download-band">
+  <div>
+    <div class="dl-brand"><span class="brand-mark" style="width:30px;height:30px"><img src="assets/crescent-cove-logo-painted.png" alt="Crescent Cove logo"></span> PLAY MEADOW BOUND</div>
+    <h3>It starts with the Hub</h3>
+    <p>Meadow Bound installs through the Crescent Cove Hub only. One account signs you in, the Hub installs the game, and updates land there first. Windows for now.</p>
+    <div class="dl-actions"><a class="btn primary big" href="https://play.thecrescentcove.com/downloads/CrescentCoveHub-Portable-0.6.0.exe">Download the Hub for Windows</a><a class="btn big" href="hub.html">How the Hub works</a></div>
+  </div>
+  <img class="shot" src="assets/meadow/hud.png" alt="The Meadow Bound heads-up display in game">
+</div>
+<section class="section">
+  <div class="section-head"><div><div class="tag">Keep exploring</div><h3>More from the Cove</h3></div></div>
+  <div class="tiles"><a class="tile tile-link" href="questboard.html">
+  <div class="tile-art art-quest"><img class="art-photo" src="assets/questboard/board-view.png" alt="" style=""><span class="art-shade"></span><span class="tile-badge">LIVE</span><span class="art-title">Quest<br>board</span><span class="art-sub">Quests for small crews</span></div>
+  <h4>Questboard</h4><span class="genre">Quests for small crews</span><span class="plats">Web · Personal free</span>
+</a>
+<a class="tile tile-link" href="hub.html">
+  <div class="tile-art art-hub"><span class="tile-badge">LIVE</span><span class="art-title">Cove<br>Hub</span><span class="art-sub">One launcher, one account</span></div>
+  <h4>Crescent Cove Hub</h4><span class="genre">One launcher, one account</span><span class="plats">Windows · Mac</span>
+</a>
+<a class="tile tile-link" href="forge-bound.html">
+  <div class="tile-art art-forge"><span class="tile-badge">IN DEV</span><span class="art-title">Forge<br>Bound</span><span class="art-sub">Bosses drop parts, not gear</span></div>
+  <h4>Forge Bound</h4><span class="genre">Bosses drop parts, not gear</span><span class="plats">Hub · In development</span>
+</a>
+<a class="tile tile-link" href="room-303.html">
+  <div class="tile-art art-room"><img class="art-photo" src="assets/rks-icon-rider.png" alt="" style="object-fit:contain;background:#140800"><span class="art-shade"></span><span class="tile-badge">IN DEV</span><span class="art-title">Room<br>303</span><span class="art-sub">A horror game, built with RKS</span></div>
+  <h4>Room 303</h4><span class="genre">A horror game, built with RKS</span><span class="plats">Hub · In development</span>
+</a></div>
+</section>
+<footer class="site-footer">
+  <div class="foot-links">
+    <nav><a href="about.html">About</a><a href="projects.html">Projects</a><a href="register.html">Create account</a><a href="devlog-meadowbound-v070.html">Devlog</a><a href="https://www.patreon.com/TheCrescentCove" target="_blank" rel="noopener">Patreon</a><a href="https://discord.gg/GeEUK3FACP" target="_blank" rel="noopener">Discord</a></nav>
+    <span>English (US)</span>
+  </div>
+  <div class="foot-bottom"><span>Crescent Cove, by Forge &amp; Luna · thecrescentcove.com</span><span>Questboard · Meadow Bound · Forge Bound · Room 303 · Glissando</span></div>
 </footer>
+</div>
 
-<script>
-  (function(){
-    var toggle = document.getElementById('navToggle');
-    var nav = document.getElementById('mainNav');
-    toggle.addEventListener('click', function(){
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function(e){
-      if (e.target.tagName === 'A' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded','false');
-      }
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  })();
-</script>
 </body>
 </html>
