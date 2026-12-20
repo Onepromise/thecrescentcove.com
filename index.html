@@ -13,20 +13,20 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{max-width:100%;overflow-x:hidden}
-  body{margin:0;background:#171009}
+  body{margin:0;background:#0a1120}
   a{color:inherit}
   img,svg,video{max-width:100%;height:auto}
   button,[role="button"]{min-height:36px}
   .site{max-width:1680px;margin:0 auto}
   .site a.tile-link{text-decoration:none;display:block}
-  .dl-note{max-width:1680px;margin:0 auto;padding:0 22px 18px;color:#cbb99a;font-size:12.5px;background:#171009;font-family:"Public Sans",sans-serif}
+  .dl-note{max-width:1680px;margin:0 auto;padding:0 22px 18px;color:#9fb0cc;font-size:12.5px;background:#0d1526;font-family:"Public Sans",sans-serif}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
 
 /* ============ SITE PREVIEW THEMES ============ */
-  .site{--s-bg:#171009;--s-surface:#241a0f;--s-surface2:#2f2213;--s-ink:#fff7e8;--s-muted:#cbb99a;--s-accent:#ff7a1f;--s-accent2:#ffc24d;--s-line:#3d2c17;--s-radius:16px;--s-navbg:rgba(20,13,6,.92);font-family:"Public Sans",sans-serif;background:var(--s-bg);color:var(--s-ink);overflow:hidden}
+  .site{--s-bg:#0d1526;--s-surface:#131e33;--s-surface2:#182642;--s-ink:#e8edf7;--s-muted:#9fb0cc;--s-accent:#e8b34b;--s-accent2:#ffc24d;--s-line:#26334d;--s-radius:16px;--s-navbg:rgba(10,17,32,.92);font-family:"Public Sans",sans-serif;background:var(--s-bg);color:var(--s-ink);overflow:hidden}
     
   /* --- Floating pill nav, Cove skin --- */
-  .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 12px 0;padding:10px 12px 10px 16px;border-radius:14px;background:var(--s-navbg);color:#fff7e8;position:relative;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 12px 0;padding:10px 12px 10px 16px;border-radius:14px;background:var(--s-navbg);color:#e8edf7;position:relative;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
   .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--s-accent);display:grid;place-items:center;color:white;font-size:19px;flex:none}
   .nav-links{display:flex;gap:2px;flex-wrap:wrap}
@@ -46,14 +46,14 @@
   .hero[data-slide="2"] .hero-bg{background:linear-gradient(100deg,rgba(4,12,18,.9) 30%,rgba(4,12,18,.3) 65%,rgba(4,12,18,.05)),linear-gradient(160deg,#0d2b3a 0%,#14666b 55%,#57c7bd 140%)}
   .hero-moon{position:absolute;right:9%;top:12%;width:74px;height:74px;border-radius:50%;background:#fff6d8;box-shadow:-20px 6px 0 0 rgba(16,24,32,.9);opacity:.95}
   .hero-content{position:relative;z-index:2;padding:44px 64px;max-width:640px}
-          .hero-badge{display:inline-block;background:var(--s-accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 11px;border-radius:6px;text-transform:uppercase}
+          .hero-badge{display:inline-block;background:#ff7a3c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:7px 11px;border-radius:6px;text-transform:uppercase}
   .hero h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,5vw,56px);line-height:.95;letter-spacing:-.02em;margin:16px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
   .hero h2{font-family:"Newsreader",serif;font-weight:600}
   .hero h2 span{color:var(--s-accent2)}
   .hero p{color:rgba(255,255,255,.88);font-size:15.5px;max-width:500px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}
   .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
   .btn{padding:13px 20px;border-radius:999px;font-weight:800;font-size:14.5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
-  .btn.primary{background:var(--s-accent);border-color:transparent;color:#fff}
+  .btn.primary{background:#ff7a3c;border-color:transparent;color:#fff}
   .btn.big{font-size:15.5px;padding:14px 26px}
   .btn.section-btn{border-color:var(--s-line);background:var(--s-surface);color:var(--s-ink)}
   .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,18,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
@@ -127,7 +127,7 @@
   .pill{font-size:11px;padding:5px 8px;border-radius:999px;background:var(--s-surface2);border:1px solid var(--s-line)}
 
   /* --- Launcher download band --- */
-  .download-band{margin:0 12px 12px;border-radius:var(--s-radius);background:linear-gradient(115deg,#131a26 0%,#1d2c3f 55%,#2b1a0a 130%);color:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;overflow:hidden}
+  .download-band{margin:0 12px 12px;border-radius:var(--s-radius);background:linear-gradient(115deg,#0a1120 0%,#131e33 55%,#182642 130%);color:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;overflow:hidden}
   @media(max-width:700px){.download-band{grid-template-columns:1fr}}
   .download-band .dl-brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px;display:flex;gap:8px;align-items:center}
   .download-band h3{margin:10px 0 8px;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1}
